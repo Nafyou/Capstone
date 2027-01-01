@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Between Frames · CloseCall</title>
+<meta name="description" content="Two robot swarms produce identical position logs. Scrub the missing second and see what the logs leave out.">
+<link rel="stylesheet" href="style.css">
+<main>
+<header><b><svg viewBox="0 0 22 22" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="4" width="14" height="14"/><rect x="4" y="4" width="14" height="14" transform="rotate(45 11 11)"/></svg>CloseCall</b>Swarm simulation</header>
+<h1>Between Frames</h1>
+<p>256 robots. Same start. Same finish. <span>What happened in the missing second?</span></p>
+<nav aria-label="Choose experience"><button id="replaytab" aria-pressed="true">Replay</button><button id="challengetab" aria-pressed="false">One extra frame <strong>• Play</strong></button></nav>
+<div id="replaypanel">
+<section aria-label="Simulated paths">
+<article id="linear"><h2 id="mode">Straight paths</h2><canvas aria-label="Robots following paths controlled by the Bend slider"></canvas><output id="pairs">480</output><small>pairs in contact</small></article>
+<article><h2>Rigid turn</h2><canvas aria-label="Robots rotating 90 degrees together"></canvas><output>0</output><small>pairs in contact</small></article>
+</section>
+<div class="correct">
+<label for="bend">Bend <output id="value">0%</output></label>
+<input type="range" id="bend" min="0" max="100" step="1" value="0">
+<button data-bend="31">31%</button><button data-bend="32">32%</button></div>
+<div class="deck">
+<div class="timeline">
+<button id="play" aria-label="Pause" title="Play or pause"><svg viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg></button>
+<div class="track"><div id="band"></div><div id="marks"></div><input type="range" min="0" max="1000" value="500" id="time" aria-label="Scrub simulation time in milliseconds"></div>
+<output id="stamp">500 ms</output>
+</div>
+<div class="samples"><strong>Log rate</strong><div role="group" aria-label="Samples per second"><button data-rate="1" aria-pressed="true">1 Hz</button><button data-rate="2" aria-pressed="false">2 Hz</button><button data-rate="10" aria-pressed="false">10 Hz</button></div></div>
+<p id="verdict" aria-live="polite"></p>
+</div>
+<details><summary>Why exactly 480?</summary>
+<p>Each dot is a disc with diameter 0.8, placed one unit from its nearest neighbors. Track the white dot: it starts and ends in the same place in both runs, just like every other robot.</p>
+<p>On straight paths the grid shrinks as it turns. After a fraction <i>t</i> of the second, neighbors are √((1 − t)² + t²) units apart. From about 235 to 765 ms that distance is at most 0.8. At the midpoint it’s 0.707, but diagonal neighbors are still one unit apart.</p>
+<p>Only horizontal and vertical neighbors touch: 16 rows × 15 pairs, plus 16 columns × 15 pairs. That’s 480 distinct pairs. Turning as a rigid group keeps every distance unchanged.</p>
+<p>Bend blends the two paths on the left. At 0% a robot takes the straight route. At 100% it follows the rigid turn. In between, its position is a weighted average of both. The endpoints stay fixed, so the 1 Hz logs never change.</p>
+<p>Minimum spacing occurs halfway through. At bend b it equals (1 − b)/√2 + b. At 31%, spacing is 0.7979; at 32%, it is 0.8008. The discs are 0.8 units wide. That sliver of extra space makes every contact disappear. This idealized margin is not a safety guarantee for real robots.</p>
+<p>Each tick is a recorded sample. The orange strip marks contact on the left. These are prescribed trajectories, not a physics engine: discs pass through each other without bouncing. A log alone cannot prove the path between samples.</p>
+</details></div>
+<div id="challengepanel" hidden>
+<div class="mission">
+<strong>THE ONE-FRAME CHALLENGE</strong>
+<h2>Catch what the log missed.</h2>
+<p>A quarter-turn takes just 200 ms somewhere inside a 1-second gap. You have one extra photo. When do you take it?</p>
+<div class="missiontop"><span id="score">0 / 0 identified</span><button id="slip" aria-pressed="false">Slipped hint: off</button></div>
+<div class="photos">
+<div><canvas id="startphoto" aria-label="Logged position at 0 ms"></canvas><small>0 ms · LOGGED</small></div>
+<div class="missing"><canvas id="extra" aria-label="Your extra photo" hidden></canvas><div id="question" aria-hidden="true">?</div><small id="photostamp">YOUR FRAME</small></div>
+<div><canvas id="endphoto" aria-label="Logged position at 1000 ms"></canvas><small>1000 ms · LOGGED</small></div>
+</div>
+<p id="hint"></p>
+<div class="choice"><div class="ruler"><div id="hintmark"></div><div id="actualmark" hidden></div><input id="when" type="range" min="10" max="990" step="10" value="500" aria-label="Choose your observation timestamp"></div>
+<output id="chosen">500 ms</output></div>
+<div class="labels"><span>0 ms</span><span>1 sec</span></div>
+<button id="take">Take one frame</button>
+<div id="reveal" aria-live="polite" hidden>
+<h3 id="outcome"></h3><p id="explain"></p>
+<div class="results"><div><small>Your frame</small><strong id="you"></strong></div><div><small>500 ms</small><strong id="midbaseline"></strong></div><div><small>Timing hint</small><strong id="hintbaseline"></strong></div></div>
+<p class="fineprint">Comparison uses the same hidden world. A clear photo is not proof of a clear path.</p>
+<button id="again">Play another round</button></div>
+</div>
+</div>
+</main><script src="app.js"></script><script src="challenge.js"></script>
+</html>

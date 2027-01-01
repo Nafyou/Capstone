@@ -1,4 +1,6 @@
-# Three experiments in robot learning
+# Experiments in robot learning
+
+**[Between Frames](BetweenFrames/)** · 256 simulated robots, two identical endpoint logs. Pick one extra frame. Can you tell which swarm overlapped? Try the [agent tool](BetweenFrames/probecheck/) or check the [proof](BetweenFrames/proof/PROOF.md).
 
 **Would you clear this crossing?** One robot, one pedestrian. The two snapshots look fine. The missing 354 milliseconds change the answer.
 

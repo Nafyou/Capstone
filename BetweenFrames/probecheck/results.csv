@@ -1,0 +1,13 @@
+family,policy,paired_worlds,timings_per_world,resolved,abstain,wrong,resolved_pct,direct_contact_pct_given_straight
+aligned,midpoint,110,1,46,64,0,41.818,23.636
+aligned,uniform,110,99,2090,8800,0,19.192,11.111
+aligned,hint,110,1,110,0,0,100.0,100.0
+aligned,maximin,110,1,110,0,0,100.0,100.0
+wide,midpoint,418,1,162,256,0,38.756,22.488
+wide,uniform,418,99,7942,33440,0,19.192,11.111
+wide,hint,418,1,198,220,0,47.368,26.316
+wide,maximin,418,1,198,220,0,47.368,26.316
+slipped,midpoint,132,1,44,88,0,33.333,21.212
+slipped,uniform,132,99,2508,10560,0,19.192,11.111
+slipped,hint,132,1,0,132,0,0.0,0.0
+slipped,maximin,132,1,0,132,0,0.0,0.0
