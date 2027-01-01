@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111619">
+<title>Capstone | When a robot gets stuck</title>
+<style>
+:root{color-scheme:dark;--ink:#111619;--panel:#1a2226;--text:#f4f7ef;--dim:#a8b9b5;--teal:#8febc1;--red:#ffab96;--gold:#f7d68e;--line:#394648}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -15%,#25493e,transparent 55%),var(--ink);color:var(--text);font:1rem/1.5 system-ui,sans-serif}main{max-width:66rem;margin:auto;padding:clamp(1rem,4vw,3rem)}h1,h2,p{margin:0}h1{font-size:clamp(2.4rem,6.2vw,4.7rem);letter-spacing:-.075em;line-height:1.01;margin:.45rem 0 .85rem}h1 span{color:var(--teal)}h2{font-size:1.15rem;font-weight:650;letter-spacing:-.035em}.tag{font:700 .8rem/1.4 ui-monospace,monospace;letter-spacing:.11em;text-transform:uppercase;color:var(--teal)}.muted{color:var(--dim)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem;margin:1.5rem 0 .8rem}article,aside{background:var(--panel);border:1px solid var(--line);border-radius:1rem;padding:1.12rem;min-width:0}.top,.foot,.tools{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}.rate{font:700 1.28rem/1 ui-monospace,monospace;color:var(--teal)}.tiles{display:flex;gap:.28rem;flex-wrap:wrap;margin:.95rem 0 .72rem}.tile{width:clamp(2.01rem,4vw,2.48rem);height:2.48rem;border:1px solid transparent;border-radius:.42rem;display:grid;place-content:center;font:700 .94rem ui-monospace,monospace;cursor:pointer}.s{color:var(--teal);background:#203a32}.f{color:var(--red);background:#442d2c}.h{color:var(--gold);background:#403822}.trailing{border-bottom:3px solid var(--red)}.tiles .tile:hover{border-color:currentColor}.fields label{display:block;color:var(--dim);font-size:.82rem}.fields input{display:block;width:100%;margin:.23rem 0 0;background:var(--ink);font:1rem ui-monospace,monospace;color:var(--text);border:1px solid var(--line);border-radius:.4rem;padding:.55rem .65rem}.fields input[aria-invalid=true]{border-color:var(--red)}.metrics{margin:.8rem 0 0;font-size:.88rem;color:var(--dim)}.stats{color:var(--text);font-weight:650}.tools{margin:.85rem 0 1.2rem;justify-content:flex-start}.btn{font:650 .9rem system-ui,sans-serif;color:var(--text);background:#252f34;border:1px solid var(--line);border-radius:.55rem;min-height:2.65rem;padding:.5rem .85rem;cursor:pointer}.btn.primary{background:var(--teal);color:var(--ink);border-color:var(--teal)}.btn:hover{filter:brightness(1.13)}button:focus-visible,input:focus-visible,summary:focus-visible{outline:2px solid var(--teal);outline-offset:3px}aside{border-left:4px solid var(--teal)}aside p{color:var(--dim);margin-top:.23rem}details{margin:1rem 0;color:var(--dim);font-size:.9rem}summary{cursor:pointer}details p{padding:.55rem 0}.legend{font:650 .8rem ui-monospace,monospace;color:var(--dim);display:flex;flex-wrap:wrap;gap:.65rem;margin-top:.55rem}.legend span{padding:.21rem .35rem;border-radius:.24rem}.error{color:var(--red);font-size:.85rem;margin-top:.25rem}.error:empty{display:none}#download-status{font-size:.83rem;color:var(--dim)}@media(max-width:43rem){.grid{grid-template-columns:1fr;gap:.6rem;margin-top:1.05rem}article{padding:.8rem}.tiles{margin:.55rem 0}.tile{height:2.16rem}.metrics{margin-top:.45rem}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="tag">Capstone / Offline trial viewer</p>
+<h1>Two robots. Both <span>75%.</span><br> Who needs help?</h1>
+<p class="muted">Same score. Different reason to pull the tape. Tap a tile to change it.</p>
+<div class="legend" aria-label="Attempt legend"><span class="s">S · Autonomous success</span><span class="f">F · Unassisted failure</span><span class="h">H · Human assistance</span></div>
+</header>
+<section class="grid" aria-label="Compare attempt traces">
+<article aria-label="Trace A">
+<div class="top"><h2>Trace A</h2><span class="rate" id="rate-a"></span></div>
+<div class="tiles" id="tiles-a"></div>
+<div class="fields"><label for="trace-a">Edit trace A (S, F or H)</label><input id="trace-a" maxlength="48" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="error-a"></div>
+<p class="error" id="error-a"></p>
+<p class="metrics" id="metrics-a"></p>
+</article>
+<article aria-label="Trace B">
+<div class="top"><h2>Trace B</h2><span class="rate" id="rate-b"></span></div>
+<div class="tiles" id="tiles-b"></div>
+<div class="fields"><label for="trace-b">Edit trace B (S, F or H)</label><input id="trace-b" maxlength="48" autocomplete="off" spellcheck="false" autocapitalize="characters" aria-describedby="error-b"></div>
+<p class="error" id="error-b"></p>
+<p class="metrics" id="metrics-b"></p>
+</article>
+</section>
+<aside aria-live="polite">
+<h2 id="decision">Comparing traces…</h2>
+<p id="why"></p>
+</aside>
+<div class="tools">
+<button class="btn primary" id="save">Download comparison PNG</button>
+<button class="btn" id="reset">Reset examples</button>
+<span role="status" id="download-status"></span>
+</div>
+<p class="muted">The opening traces are synthetic. Only enter anonymized attempt codes; nothing leaves this page.</p>
+<details><summary>What the numbers mean</summary><p>The success rate counts only S as a success. A failure burst is consecutive F attempts. A burst followed by S is counted as recovered. A burst followed by H ends with help, regardless of the outcome. A burst at the end is unresolved. It could mean a potential stall or just that the recording stopped. One symbol per attempt, not per camera frame.</p><p>The inspection suggestion sorts by longest unresolved failure burst, then longest failure burst, then total assisted attempts. It is a viewing aid, not a diagnosis or a robot control rule.</p></details>
+</main>
+<script>
+"use strict";
+function score(trace) {
+  if (!trace.length || /[^SFH]/.test(trace)) throw new Error("Use only S, F or H, with at least one attempt.");
+  let autonomous=0, assists=0, bursts=0, recovered=0, longest=0, unresolved=0;
+  for (const symbol of trace) {
+    if (symbol==="F") {
+      if (!unresolved) bursts++;
+      longest=Math.max(longest,++unresolved);
+    } else {
+      if (symbol==="S") {
+        autonomous++;
+        if (unresolved) recovered++;
+      } else assists++;
+      unresolved=0;
+    }
+  }
+  return {attempts:trace.length,autonomous,assists,bursts,recovered,longest,unresolved};
+}
+function order(a,b) {
+  for (const key of ["unresolved","longest","assists"]) {
+    if (a[key]!==b[key]) return [a[key]>b[key]?"A":"B",key];
+  }
+  return ["",""];
+}
+if (typeof module !== "undefined") module.exports={score,order};
+if (typeof document !== "undefined") {
+const by=id=>document.getElementById(id);
+const presets=["SFSSSFSSSFSS","SSSSSSSSSFFF"];
+const names={S:"autonomous success",F:"unassisted failure",H:"human assistance"};
+const suffix={unresolved:"It has the longer failure run still open at the end.",longest:"It has the longest run of failures.",assists:"Its longest run ties, but it needed more assisted attempts."};
+const fmt=n=>new Intl.NumberFormat("en",{style:"percent",maximumFractionDigits:1}).format(n);
+let latest;
+function input(key) { return by("trace-"+key); }
+function draw(key) {
+  const i=input(key);const trace=i.value.toUpperCase();const box=by("tiles-"+key);
+  let m;
+  by("error-"+key).textContent="";
+  i.setAttribute("aria-invalid","false");
+  try {m=score(trace);} catch(err) {
+    by("error-"+key).textContent=err.message;
+    i.setAttribute("aria-invalid","true");
+    by("rate-"+key).textContent="—";
+    box.replaceChildren();
+    by("metrics-"+key).textContent="";
+    return null;
+  }
+  const frag=document.createDocumentFragment();
+  [...trace].forEach((symbol,index)=>{
+    const tile=document.createElement("button");
+    tile.type="button";tile.className="tile "+symbol.toLowerCase();
+    if (index>=trace.length-m.unresolved) tile.classList.add("trailing");
+    tile.textContent=symbol;
+    tile.setAttribute("aria-label","Attempt "+(index+1)+": "+names[symbol]+". Click to cycle.");
+    tile.onclick=()=>{
+      const next={S:"F",F:"H",H:"S"}[symbol];
+      i.value=trace.slice(0,index)+next+trace.slice(index+1);
+      render();box.children[index].focus();
+    };
+    frag.append(tile);
+  });
+  box.replaceChildren(frag);
+  by("rate-"+key).textContent=fmt(m.autonomous/m.attempts);
+  const endsWithHelp=m.bursts-m.recovered-Number(m.unresolved>0);
+  by("metrics-"+key).textContent= m.longest+" longest burst · "+m.unresolved+" unresolved · "+m.assists+" assisted";
+  by("metrics-"+key).title=m.bursts+" failure bursts; "+m.recovered+" followed by success; "+endsWithHelp+" ended with help";
+  return {trace,m};
+}
+function render() {
+  const a=draw("a"),b=draw("b");
+  by("save").disabled=!(a&&b);
+  by("download-status").textContent="";
+  if (!a||!b) {
+    latest=null;
+    by("decision").textContent="Finish editing both traces";
+    by("why").textContent="You can compare once both are valid.";
+    return;
+  }
+  const [first,key]=order(a.m,b.m);
+  const title=first?"Review Trace "+first+" first":"No clear priority";
+  const reason=first?suffix[key]:"Both tie on the three inspection signals.";
+  by("decision").textContent=title;
+  by("why").textContent=reason;
+  latest={a,b,title,reason};
+}
+function reset() {
+  input("a").value=presets[0];input("b").value=presets[1];render();
+}
+input("a").oninput=input("b").oninput=render;
+by("reset").onclick=reset;
+by("save").onclick=()=>{
+  if (!latest) return;
+  const {a,b,title,reason}=latest;
+  const c=document.createElement("canvas");c.width=1200;c.height=700;
+  const g=c.getContext("2d");
+  if (!g) {by("download-status").textContent="This browser could not render the image.";return;}
+  function paint(t,x,y,size,color="#f4f7ef",weight=650) {
+    g.fillStyle=color;g.font=weight+" "+size+"px system-ui, sans-serif";g.fillText(t,x,y);
+  }
+  const bg=g.createLinearGradient(0,0,1200,700);
+  bg.addColorStop(0,"#111619");bg.addColorStop(1,"#234038");g.fillStyle=bg;g.fillRect(0,0,1200,700);
+  paint("CAPSTONE / ROBOT TRIAL VIEWER",52,70,23,"#8febc1");
+  const same=a.trace===presets[0]&&b.trace===presets[1];
+  paint(same?"Two robots. Both 75%.":"What the success rate hides",52,150,64);
+  paint(title,52,205,32,"#8febc1");
+  paint(reason,52,242,23,"#b8cdc6",400);
+  [a,b].forEach(({trace,m},i)=>{
+    const x=52+i*557,y=286;
+    g.fillStyle="#1a2226";g.fillRect(x,y,539,278);
+    paint("Trace "+(i?"B":"A"),x+22,y+38,25);
+    paint(fmt(m.autonomous/m.attempts),x+389,y+41,32,"#8febc1");
+    [...trace].forEach((symbol,j)=>{
+      const r=x+22+(j%16)*30,p=y+64+Math.floor(j/16)*35;
+      g.fillStyle={S:"#304b40",F:"#623a37",H:"#5e4e30"}[symbol];g.fillRect(r,p,26,30);
+      paint(symbol,r+6,p+22,17,{S:"#8febc1",F:"#ffab96",H:"#f7d68e"}[symbol],750);
+      if(j>=m.attempts-m.unresolved){g.fillStyle="#ffab96";g.fillRect(r,p+27,26,3)}
+    });
+    paint(m.longest+" longest burst · "+m.unresolved+" unresolved · "+m.assists+" assisted",x+22,y+239,21);
+  });
+  paint("S  Autonomous success      F  Unassisted failure      H  Human assistance",52,609,22,"#b8cdc6",500);
+  paint(same?"Synthetic examples. No robot hardware used.":"Anonymized trace comparison. Provenance not verified.",52,653,19,"#b8cdc6",400);
+  c.toBlob(blob=>{
+    if(!blob){by("download-status").textContent="This browser could not save the image.";return;}
+    const url=URL.createObjectURL(blob);const link=document.createElement("a");
+    link.href=url;link.download="capstone-trace-comparison.png";document.body.append(link);link.click();link.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),2000);
+    by("download-status").textContent="PNG prepared.";
+  },"image/png");
+};
+reset();
+}
+</script>
+</body>
+</html>

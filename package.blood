@@ -1,0 +1,5 @@
+Package {
+    name: "robot_trace"
+    version: "0.1.0"
+    entry: "robot_trace.main"
+}

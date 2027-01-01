@@ -1,0 +1,65 @@
+namespace robot_trace
+
+// One session per line. No retries are joined across a session reset.
+@derive(Copy, std.Json)
+struct Stats {
+    attempts: u64 = 0,
+    autonomous: u64 = 0,
+    assists: u64 = 0,
+    bursts: u64 = 0,
+    recovered: u64 = 0,
+    longest: u64 = 0,
+    unresolved: u64 = 0,
+}
+
+fn score(trace: str) -> Stats fails { std.Malformed } {
+    let stats = Stats {}
+    for i in 0..trace.len() {
+        let event = trace.byte(i)
+        stats.attempts += 1
+        if event == 70 { // F: failed attempt
+            if stats.unresolved == 0 { stats.bursts += 1 }
+            stats.unresolved += 1
+            stats.longest = std.num.max(stats.longest, stats.unresolved)
+        } else if event == 83 { // S: autonomous success
+            stats.autonomous += 1
+            if stats.unresolved > 0 { stats.recovered += 1 }
+            stats.unresolved = 0
+        } else if event == 72 { // H: human assistance
+            stats.assists += 1
+            stats.unresolved = 0
+        } else {
+            fail std.Malformed { at: i }
+        }
+    }
+    return stats
+}
+
+pub fn main() fails { std.sys.IoError, std.Malformed } {
+    provide { std.sys.Host } {
+        let input = std.sys.Stdio.read_all_bytes(std.u64.MAX)?.to_str()?
+        for line in input.lines() {
+            if !line.is_empty() {
+                let result = score(line)?
+                std.sys.Stdio.write_out("${std.json.encode(result)}\n")?
+            }
+        }
+    }
+}
+
+test "a human assist ends a burst without autonomous recovery" {
+    let stats = score("FFFHFSFF")?
+    assert stats.attempts == 8
+    assert stats.autonomous == 1
+    assert stats.assists == 1
+    assert stats.bursts == 3
+    assert stats.recovered == 1
+    assert stats.longest == 3
+    assert stats.unresolved == 2
+}
+
+test "first-try success" {
+    let stats = score("S")?
+    assert stats.autonomous == 1
+    assert stats.longest == 0
+}
