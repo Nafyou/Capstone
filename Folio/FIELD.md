@@ -65,3 +65,14 @@ Advance only with **zero unsupported approvals**, no drop in correct decisions, 
 3. **Suggestion.** On approved data only, compare local extraction to an LLM that proposes typed fields and evidence spans. Require an exact source match. Abstain on conflicting pages or uncertain years. A model cannot infer zero, decide qualification, calculate, approve or contact clients.
 4. **Decision.** Recompute on the server. Use [conditional writes](https://sst.dev/docs/component/aws/dynamo/) against the reviewed evidence version. A late result cannot replace a human correction. Replay duplicates, out-of-order updates and cross-client access attempts before a pilot.
 5. **Launch gate.** Before real intake, review tax-data use and disclosure, client consent, provider contracts, access controls, encryption, retention, deletion, recovery and incident response. See [IRS Publication 4557](https://www.irs.gov/pub/irs-pdf/p4557.pdf) and [FTC Safeguards Rule guidance](https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know). No compliance or security certification is claimed.
+
+## A quieter client experience · design hypothesis
+
+1. **Problem.** The client wants to hand over the right document and get on with the day, not learn tax law.
+2. **Today.** Clients use email, portals and document checklists. Our first Folio demo opened directly on the specialist’s calculation.
+3. **Change.** Show what’s already here, the one missing document and a clear handoff. Keep calculations, uncertainty and approval in the specialist’s view.
+4. **Who cares?** Clients who aren’t tax specialists and preparers who must untangle misunderstandings. Less hesitation and fewer incomplete submissions would help both.
+5. **Risk.** A reassuring screen could accidentally imply the return is complete. A received photo is not a verified amount.
+6. **Cost.** Budget four engineering hours at $75/hour and six volunteers at $30 each for a synthetic usability session: $480.
+7. **Time.** Two working days for recruitment, paired sessions and fixes.
+8. **Test.** Halfway, check that participants distinguish “received” from “reviewed.” Then counterbalance the old and new demos across matched cases. Aim for all six clients to find the right upload action without prompting, at least 25% lower median task time, no unsupported approvals and no mistaken belief that a return was filed. Report actual results separately; none are available yet.

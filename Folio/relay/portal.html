@@ -1,16 +1,81 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Folio · @role</title><link rel="icon" href="data:,">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Folio · @role</title>
+<link rel="icon" href="data:,">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f2ec;color:#183938;font:16px system-ui}
-main{max-width:540px;padding:6vh 24px;margin:auto}h1{font:42px Georgia;margin:0 0 6px}
-small{display:block;color:#86512b;margin-bottom:40px}section{display:grid;gap:12px;grid-template-columns:1fr 1fr}
-label{position:relative;display:grid;place-items:center;background:white;border-radius:14px;padding:12px;
-height:21vh;font:normal 18px Georgia;color:#143332;cursor:pointer}label:focus-within{outline:2px solid teal}
-input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
-img{width:100%;height:13vh;object-fit:contain}b{font:normal 38px system-ui;color:#107665}
-a,button{display:block;width:100%;text-align:center;background:#065c51;color:white;text-decoration:none;
-padding:16px;border:none;border-radius:40px;font:16px system-ui;cursor:pointer;margin:14px 0}
-button{background:none;color:#065c51}output{color:#86211a}
-</style></head><body data-rev="@rev"><main><h1>Folio</h1><small>Demo only. No real tax records.</small>@content
-<output role="status"></output><p><a href="/">Refresh ↻</a></p></main>@script</body></html>
+:root{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",sans-serif;color:#20232a;background:#f6f6f8;font-synthesis:none;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;--accent:#194ec4;--quiet:#6e6e73;--surface:#fff;--edge:#e3e4e8;--rad:20px}
+*{box-sizing:border-box}
+body{margin:0;min-width:280px;min-height:100dvh}
+header{width:min(100%,1008px);margin:auto;padding:20px max(24px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:16px}
+.identity{display:flex;gap:8px;align-items:center;font-weight:650;font-size:21px;letter-spacing:-.06em}
+.identity svg{width:28px;height:30px;color:var(--accent)}
+.demo{font-size:12px;letter-spacing:.005em;color:var(--quiet);display:flex;align-items:center;gap:5px}
+.demo svg{width:12px;height:12px}
+main{width:min(100%,506px);margin:auto;padding:32px 24px max(24px,env(safe-area-inset-bottom))}
+.eyebrow{display:block;color:var(--accent);font-size:14px;font-weight:600;margin-bottom:10px}
+h1{font-size:clamp(32px,8vw,42px);font-weight:700;line-height:1.12;letter-spacing:-.055em;margin:0;max-width:380px}
+.intro{color:var(--quiet);font-size:15px;line-height:1.5;margin:12px 0 28px}
+.reviewer{display:none}
+body[data-role="client"]:has(a[href="/packet"]) .eyebrow{color:#287d60}
+body[data-role="reviewer"]:not(:has(a[href="/desk/"])) .content>p{
+  display:grid;place-items:center;height:134px;border-radius:var(--rad);border:1px solid var(--edge);
+  background:#fff;font-size:36px;letter-spacing:-.045em;font-weight:650;
+}
+body[data-role="reviewer"] .reviewer{display:block}
+body[data-role="reviewer"] .client{display:none}
+.content>p{margin:0 0 14px;font-size:13px;font-weight:550;color:var(--quiet)}
+.content section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.content label{position:relative;overflow:hidden;display:flex;flex-flow:column;align-items:stretch;padding:16px 16px 12px;background:var(--surface);border:1px solid var(--edge);border-radius:var(--rad);height:clamp(139px,42vw,176px);font-weight:620;font-size:15px;letter-spacing:-.025em;color:#37373b;cursor:pointer;transition:background .16s,border .16s}
+.content label:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+.content label:has(img){background:#fff;border-color:var(--edge)}
+.content label:has(img)::after{content:"✓";position:absolute;top:10px;right:12px;display:grid;place-items:center;width:23px;height:23px;border-radius:100%;background:#e8f4ef;color:#287d60;font-size:13px;pointer-events:none}
+.content input{position:absolute;z-index:2;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.content b{display:grid;place-items:center;width:46px;height:46px;align-self:center;margin:auto;border-radius:50%;background:#f6f6f8;box-shadow:0 0 0 1px #e0e0e5;color:var(--accent);font-size:28px;font-weight:300;line-height:1}
+.content img{width:100%;min-height:0;flex:1;object-fit:contain;margin:10px 0 2px;border-radius:6px}
+.ctalink,.content>a{display:flex;align-items:center;justify-content:center;min-height:54px;border:1px solid transparent;border-radius:15px;color:#fff;background:var(--accent);text-align:center;text-decoration:none;font-weight:600;font-size:16px;padding:14px 18px;margin-top:12px;letter-spacing:-.015em}
+.content:has(section)>a[href="/packet"]{margin-top:6px}
+.content>a[href="/packet"]{font-weight:600}
+#erase{display:block;min-height:44px;padding:10px 16px;width:100%;border:0;border-radius:10px;background:transparent;color:var(--quiet);font-family:inherit;font-size:13px;margin:5px 0 0;cursor:pointer}
+output{display:block;color:#a03030;font-size:14px;line-height:1.4;margin-top:10px}
+output:empty{display:none}
+footer{display:flex;align-items:center;gap:10px;justify-content:space-between;border-top:1px solid var(--edge);margin-top:26px;padding-top:12px}
+footer small{font-size:12px;line-height:1.4;color:var(--quiet);max-width:270px}
+footer a{display:inline-flex;align-items:center;min-height:44px;gap:5px;padding-left:10px;color:var(--accent);font-size:13px;font-weight:550;text-decoration:none;white-space:nowrap}
+footer a svg{width:14px;height:14px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+body[inert] .content label{opacity:.7}
+@media (hover:hover){.content label:hover{background:#ededf0}.content>a:hover{filter:brightness(.94)}#erase:hover{color:#292929}footer a:hover{text-decoration:underline}}
+@media(min-width:700px){header{padding-top:28px}main{padding-top:54px}}
+@media(max-width:340px){main{padding-left:16px;padding-right:16px}.content label{padding-left:12px;padding-right:12px}h1{font-size:29px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body data-rev="@rev" data-role="@role">
+<header>
+  <div class="identity"><svg viewBox="0 0 31 33" fill="currentColor" aria-hidden="true"><path d="M0 7L23 0v22L0 29z" opacity=".3"/><path d="M4 8L27 4v22L4 30z" opacity=".55"/><path d="M8 10h23v22H8z"/><path d="M13 15h13v2H13zm0 5h9v2h-9z" fill="white"/></svg>Folio</div>
+  <span class="demo"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2"/><path d="M5 7V5a3 3 0 0 1 6 0v2"/></svg>Demo only</span>
+</header>
+<main>
+  <span class="eyebrow">Your 2025 practice workpaper</span>
+  <div class="client">
+    <h1>Your documents.</h1>
+    <p class="intro">One sample page for each year.</p>
+  </div>
+  <div class="reviewer">
+    <h1>Your review.</h1>
+    <p class="intro">Check all four sample pages before returning the workpaper.</p>
+  </div>
+  <div class="content">@content</div>
+  <output role="status"></output>
+  <footer>
+    <small>Practice only. Use sample pages, never real tax records.</small>
+    <a href="/" aria-label="Refresh case"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13.5 7A5.5 5.5 0 1 0 12 12m1.5-9v4h-4"/></svg>Refresh</a>
+  </footer>
+</main>
+@script
+</body>
+</html>

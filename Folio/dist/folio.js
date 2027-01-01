@@ -14,11 +14,11 @@ const cta=(cmd,label,k='check',cls='cta')=>btn(cmd,k,label,cls,true);
 const fmt=x=>x==null?'—':'$'+x.toLocaleString('en-US',{minimumFractionDigits:Number.isInteger(x)?0:2,maximumFractionDigits:2});
 const inline=x=>x>=1000000?('$'+(x/1000000).toFixed(1)+'m'):x>=100000?('$'+(x/1000).toFixed(1).replace('.0','')+'k'):fmt(x);
 const tab=(cmd,label,active)=>btn(cmd,'',label,'choice',true,'aria-pressed="'+active+'"');
-let year,values,photos,review,changes,revision,toastTimer,pending,uploadYear,removed,locked=false;
+let year,values,photos,review,changes,revision,toastTimer,pending,uploadYear,removed,locked=false,mode=bridge?'reviewer':'client';
 const calc=()=>FolioTax.calculate(values);
 function reset(){
  year=bridge?2022:2023;values=bridge?{}:{2022:120000,2023:null,2024:240000,2025:240000};
- photos={};changes=[];review=null;revision=1;removed=false;render();
+ photos={};changes=[];review=null;revision=1;removed=false;mode=bridge?'reviewer':'client';render();
 }
 function seal(){
  let d='';
@@ -31,30 +31,72 @@ function seal(){
 const stamp=seal();
 function paper(){
  let n=values[year]??(bridge?null:year===2023?180000:({2022:120000,2024:240000,2025:240000})[year]);
- return `<div class="holder"><button class="paper" data-do="zoom" aria-label="See source ${year}">${photos[year]?`<img src="${photos[year]}" alt="${year} · Sample photo">`:`<span class="doc">${stamp}<span class="date">${year}</span><span class="fine">QRE · Sample ${n===0?'B':'A'}</span><span class="ruling"></span><span class="fine">Qualified research expenses</span><span class="evidence">${fmt(n)}</span><span class="end"><span class="fine">${year} / 12 · Folio</span><i></i></span></span>`}</button>${btn('zoom','zoom','See source','icon tool')}</div>`;
+ return `<div class="holder ${photos[year]?'photo-holder':''}"><button class="paper" data-do="zoom" aria-label="See source ${year}">${photos[year]?`<img src="${photos[year]}" alt="${year} · Sample photo">`:`<span class="doc">${stamp}<span class="date">${year}</span><span class="fine">QRE · Sample ${n===0?'B':'A'}</span><span class="ruling"></span><span class="fine">Qualified research expenses</span><span class="evidence">${fmt(n)}</span><span class="end"><span class="fine">${year} / 12 · Folio</span><i></i></span></span>`}</button>${btn('zoom','zoom','See source','icon tool')}</div>`;
+}
+function folder(done){
+ return `<svg class="folder" role="img" aria-label="Blue document folder, ${done?'all four documents received':'documents remaining'}" viewBox="0 0 560 430" fill="none">
+ <defs>
+ <linearGradient id="back" x1="130" y1="90" x2="390" y2="340" gradientUnits="userSpaceOnUse"><stop stop-color="#6686d9"/><stop offset="1" stop-color="#132557"/></linearGradient>
+ <linearGradient id="face" x1="180" y1="150" x2="390" y2="370" gradientUnits="userSpaceOnUse"><stop stop-color="#527dd0"/><stop offset=".75" stop-color="#163d89"/><stop offset="1" stop-color="#10295c"/></linearGradient>
+ <linearGradient id="paperface" x1="260" y1="45" x2="280" y2="307" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset="1" stop-color="#eeeef1"/></linearGradient>
+ <linearGradient id="metal" x1="420" y1="220" x2="434" y2="246" gradientUnits="userSpaceOnUse"><stop stop-color="#fff"/><stop offset=".4" stop-color="#a6b0c0"/><stop offset=".8" stop-color="#fafcff"/><stop offset="1" stop-color="#637081"/></linearGradient>
+ <filter id="shadow"><feGaussianBlur stdDeviation="15"/></filter>
+ <filter id="ss"><feDropShadow dx="0" dy="5" stdDeviation="8" flood-color="#0c2144" flood-opacity=".25"/></filter>
+ <pattern id="grain" width="4" height="4" patternUnits="userSpaceOnUse"><path d="M0 .8h4M1 3h2" stroke="#c7dcff" stroke-width=".45" opacity=".17"/><path d="M0 1.4h3M2 3.8h2" stroke="#071c4a" stroke-width=".3" opacity=".24"/></pattern>
+ </defs>
+ <ellipse cx="285" cy="373" rx="185" ry="24" fill="#182949" opacity=".18" filter="url(#shadow)"/>
+ <g transform="rotate(-6 280 200)">
+ <path d="M105 112Q105 100 119 100H190Q202 100 210 109L225 127H451Q467 127 467 143V345Q467 362 452 362H120Q105 362 105 345Z" fill="url(#back)" stroke="#1b346e" stroke-width="1.5"/>
+ <g transform="rotate(7 270 210)" filter="url(#ss)"><rect x="174" y="75" width="236" height="263" rx="4" fill="#e5e8ee"/><path d="M193 107H290M193 125H350" stroke="#b4bfcd" stroke-width="5"/></g>
+ <g transform="rotate(-5 270 210)" filter="url(#ss)"><rect x="147" y="73" width="236" height="263" rx="4" fill="#f5f7fa"/><path d="M167 102H269" stroke="#acb6c7" stroke-width="5"/></g>
+ <g filter="url(#ss)">
+ <rect x="162" y="56" width="240" height="273" rx="5" fill="url(#paperface)"/>
+ <path d="M187 83H377M187 135H377M187 157H377M187 183H377M187 209H377M187 235H377" stroke="#d5dce5" stroke-width="1"/>
+ <text x="187" y="114" font-family="system-ui" font-size="19" font-weight="650" fill="#172b4d">2023</text>
+ <text x="377" y="113" font-family="system-ui" font-size="11" text-anchor="end" fill="#6e7889">Form 6765</text>
+ <path d="M187 147H291M187 173H316M187 200H280" stroke="#c1cad7" stroke-width="5" stroke-linecap="round"/>
+ </g>
+ <path d="M94 178Q94 164 109 164H447Q463 164 463 180L473 337Q474 354 457 357H126Q108 357 106 340Z" fill="url(#face)" stroke="#1d3e80" stroke-width="1.5"/>
+ <path d="M94 178Q94 164 109 164H447Q463 164 463 180L473 337Q474 354 457 357H126Q108 357 106 340Z" fill="url(#grain)"/>
+ <path d="M106 178H449M118 337Q119 345 129 345H456" stroke="#a5b9ee" stroke-opacity=".46"/>
+ <path d="M103 186L115 331Q116 346 131 346H451" stroke="#c4d5ff" stroke-opacity=".38" stroke-dasharray="1.2 2.9"/>
+ <text x="140" y="315" font-family="system-ui" letter-spacing="5" font-size="15" font-weight="600" fill="#a8bbe5">FOLIO</text>
+ <path d="M464 212H422Q405 212 405 229V244Q405 257 421 257H468Z" fill="#1a366d" stroke="#798fbd" stroke-opacity=".8"/>
+ <circle cx="425" cy="234" r="10" fill="url(#metal)" stroke="#9eacc3"/><circle cx="425" cy="234" r="5.5" fill="#bac3d2"/>
+ </g>
+ <g transform="translate(423,89)"><circle r="37" fill="white" stroke="#dce2ed" stroke-width="1.5" filter="url(#ss)"/>
+ ${done?'<circle r="25" fill="#e3f1e9"/><path d="M-12 0l8 8 17-18" stroke="#287d60" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>':'<circle r="25" fill="#e7edf9"/><path d="M-10 0H10M0-10V10" stroke="#194ec4" stroke-width="3.5" stroke-linecap="round"/>'}
+ </g></svg>`;
+}
+function renderClient(){
+ const done=Boolean(review&&calc().status==='ready'),miss=calc().missing.filter(y=>!photos[y]),complete=miss.length===0,single=miss.length===1&&miss[0]===2023;
+ $('tools').innerHTML=btn('sms','sms','Text START · Demo')+btn('reset','reset','Reset')+btn('info','info','How it works');
+ $('result').innerHTML=`<span class="eyebrow">${done?'Finished · 2025':complete?'Received · 2025':'Tax preparation · 2025'}</span><h1>${done?'Your workpaper is ready.':complete?'You’ve done your part.':single?'One more document.':'A little more to go.'}</h1><p class="intro">${done?'Save your reviewed practice workpaper.':complete?'Your sample records are ready for the specialist to check.':single?'Let’s finish your research expense records.':'A few sample records are still needed.'}</p>`;
+ $('stage').innerHTML='<button class="folder-button" data-do="'+(complete?'specialist':single?'photo':'specialist')+'" aria-label="'+(complete?'See specialist view':single?'Add 2023 photo':'Continue with specialist')+'">'+folder(complete)+'</button>'+'<div class="caption"><span>'+ (complete?'Documents received':'Your records')+'</span><strong>'+ (4-miss.length) +' of 4</strong></div>';
+ $('years').innerHTML=years.map(y=>{
+ const found=photos[y]!=null||values[y]!=null;
+ return `<div class="client-year"><span class="status-circle ${found?'received':'needed'}">${found?ico('check'):'<span></span>'}</span><strong>${y}</strong><span class="state">${found?'Received':'Needed'}</span></div>`;
+ }).join('');
+ $('actions').innerHTML=done?paired(cta('save','Save workpaper','save'))+'<div class="links">'+btn('specialist','','See specialist view','',true)+'</div>':complete?paired(cta('specialist','See specialist view',''))+'<div class="links">'+btn('replace','','Replace 2023 photo','',true)+'</div>':single?paired(cta('photo','Add 2023 photo','cam'))+'<div class="client-options">'+btn('scan','','Try a sample','textbutton',true)+btn('help','','Not sure what to send?','helpbutton',true)+'</div><div class="advanced">'+btn('specialist','','Specialist view','',true)+'</div>':paired(cta('specialist','Continue with specialist',''));
 }
 function render(){
+ $('layout').className=mode;
+ $('step').textContent=mode==='client'?'Your documents':'Specialist review';
+ if(mode==='client'&&!bridge)return renderClient();
  const c=calc(),ready=c.status==='ready',preview=!ready?FolioTax.preview?.(values):null,num=fmt(c.line24??preview),missing=values[year]==null;
- $('tools').innerHTML=(bridge?'':btn('sms','sms','Text START · Demo'))+btn('reset','reset','Reset')+btn('info','info','How it works');
- $('result').innerHTML=`<div class="label">2025 · 6765 / 24 ${btn('math','count','See calculation')}</div><div class="money ${num.length>12?'xl':num.length>8?'lg':''}"><b>${num}</b>${ready?`<small>${c.rate===0.06?6:14}% rate</small>`:''}</div><div class="tag ${review?'ok':!ready?'warn':''}">${ico(review?'check':!ready?'wait':'info')}${review?'Reviewed · Demo':preview!=null?'Preview · 6%':!ready?c.missing[0]+' missing':removed?'Review again':'For review'}</div>`;
- const max=Math.max(...Object.values(values).filter(Number.isFinite),1);
+ $('tools').innerHTML=(bridge?'':btn('sms','sms','Text START · Demo'))+(!bridge?btn('client','','Your documents','navtext',true):'')+btn('reset','reset','Reset')+btn('info','info','How it works');
+ $('result').innerHTML=`<div class="label">Estimated credit · Line 24 ${btn('math','count','See calculation')}</div><div class="money ${num.length>12?'xl':num.length>8?'lg':''}"><b>${num}</b>${ready?`<small>${c.rate===0.06?6:14}% rate</small>`:''}</div><div class="tag ${review?'ok':!ready?'warn':''}">${ico(review?'check':!ready?'wait':'info')}${review?'Practice workpaper ready.':preview!=null?'Preview · 6%':!ready?c.missing[0]+' missing':removed?'Review again':'Ready for review'}</div>`;
+
  $('years').innerHTML=years.map(y=>{
   const n=values[y],miss=n==null;
-  return `<button class="year ${preview!=null&&miss?'ghost':''}" id="y${y}" data-do="${y}" aria-pressed="${year===y}" aria-label="${y}: ${miss?'Missing':fmt(n)}"><span>${y}</span><span class="track ${miss?'pending':''}"><i style="width:${(n||0)*100/max}%"></i></span><strong title="${fmt(n)}">${window.innerWidth<=820 && fmt(n).length>8?inline(n):fmt(n)}</strong><span class="${miss?'warn':'ok'}">${ico(miss?'wait':'check')}</span></button>`;
+  return `<button class="year ${preview!=null&&miss?'ghost':''}" id="y${y}" data-do="${y}" aria-pressed="${year===y}" aria-label="${y}: ${miss?'Missing':fmt(n)}"><span>${y}</span><strong class="${fmt(n).length>10?'long-number':''}" title="${fmt(n)}">${fmt(n)}</strong><span class="${miss?'warn':'ok'}">${ico(miss?'wait':'check')}</span></button>`;
  }).join('');
- $('stage').innerHTML=paper()+`<div class="tray">${!bridge&&year===2023?tab('sample','$180,000',values[year]!==0&&!photos[year])+tab('zero','$0',values[year]===0&&!photos[year])+btn('scan','scan','Scan sample','choice',true):btn('zoom','zoom','See source','choice',true)}${!bridge&&!missing?btn('remove','undo','Clear '+year):''}</div>`;
- let act=review?(bridge?cta('return',locked?'Returned':'Return workpaper','check','cta done'):cta('save','Save workpaper','save','cta done')):bridge&&missing?cta('enter','Check '+year,'scan'):missing?cta('confirm','Confirm '+fmt(defaults[year])):!ready?cta(String(c.missing[0]),'Check '+c.missing[0],'scan'):cta('review','Mark reviewed');
+ $('stage').innerHTML='<div class="source-head"><span class="eyebrow">Research expenses · '+year+'</span><h1>'+ (review?'Review complete':missing?'Check the '+year+' amount.':'Check the sources.')+'</h1></div>'+paper()+`<div class="tray">${!bridge&&year===2023&&!photos[year]?tab('sample','$180,000',values[year]!==0&&!photos[year])+tab('zero','$0',values[year]===0&&!photos[year])+btn('scan','scan','Scan sample','choice',true):!bridge&&year===2023&&photos[year]?tab('swap','Switch sample to $0',false):''}${!bridge&&!missing?btn('remove','undo','Clear '+year):''}</div>`;
+ let act=review?(bridge?cta('return',locked?'Returned':'Return workpaper','check','cta done'):cta('save','Save workpaper','save','cta done')):missing&&photos[year]?cta('enter','Check '+year,'scan'):missing?cta('confirm','Confirm '+fmt(defaults[year])):!ready?cta(String(c.missing[0]),'Check '+c.missing[0],'scan'):cta('review','Mark reviewed');
  $('actions').innerHTML=`<div class="pair">${act}${bridge?(photos[year]?btn('enter','scan','Enter the amount shown'):''):btn('photo','cam','Add sample photo')}</div><div class="links">${btn('math','','See calculation','',true)} ${!bridge&&!Object.values(photos).some(Boolean)?btn('quick','','Quick estimate','',true):''}${!bridge&&photos[year]?btn('enter','','Edit amount','',true):''}</div>`;
  if(preview!=null)$('actions').insertAdjacentHTML('beforeend','<div class="inside" style="text-align:center">Still needed for review · '+c.missing.join(' / ')+'</div>');
  if(locked)document.querySelectorAll('[data-do]').forEach(b=>{if(!['info','zoom','math'].includes(b.dataset.do)&&!years.includes(+b.dataset.do))b.disabled=true});
- requestAnimationFrame(wire);
-}
-function wire(){
- document.querySelector('.connector')?.remove();if(innerWidth<=820)return;
- const src=document.querySelector('.evidence')||document.querySelector('.paper');if(!src)return;
- const a=src.getBoundingClientRect(),b=$('y'+year).getBoundingClientRect(),host=$('stage').getBoundingClientRect();
- let x=a.right-host.left,y=(a.top+a.bottom)/2-host.top,end=b.left-host.left,h=(b.top+b.bottom)/2-host.top,m=(end+x)/2;
- $('stage').insertAdjacentHTML('beforeend',`<svg class="connector" width="100%" height="100%" aria-hidden="true"><path class="wire" d="M${x} ${y} C${m} ${y},${m} ${h},${end} ${h}"/><circle cx="${end}" cy="${h}" r="4" fill="#204fde"/></svg>`);
+
 }
 const defaults={2022:120000,2023:180000,2024:240000,2025:240000};
 function edit(n,photo=null){
@@ -89,6 +131,7 @@ const paired=(...items)=>'<div class="pair">'+items.join('')+'</div>';
 const agree=()=>globalThis.FolioCheck?.agrees(values,calc())===true;
 const promptText='Any year with no qualified research expenses? Show that year first. Otherwise, upload all three.';
 function choose(y){
+ if(mode==='client'){pending=null;uploadYear=2023;return show('Add your photo','<p>Use a sample document only. No real tax records.</p>'+paired(cta('upload','Choose photo','cam'))+paired(cta('scan','Try a sample','scan','choice')))}
  pending=null;uploadYear=y;
  show('Sample photos','<p>Sample photos only. No real tax records. Photos stay on this device.</p><div class="photo-tabs">'+years.map(yy=>tab('pick'+yy,yy,yy===y)).join('')+'</div>'+paired(cta('upload','Add '+y+' photo','cam'))+(y===2023?paired(cta('scan','Scan sample','scan','choice')):''));
 }
@@ -103,6 +146,9 @@ async function loadPhoto(src,y,existing=false){
   cv.width=Math.max(1,Math.round(im.width*ratio));cv.height=Math.max(1,Math.round(im.height*ratio));
   cv.getContext('2d').drawImage(im,0,0,cv.width,cv.height);
   ticket.url=existing?src:cv.toDataURL('image/jpeg',.94);
+  if(mode==='client'&&!existing&&!bridge){
+   year=y;edit(null,ticket.url);return;
+  }
   const old=existing?values[y]:null;
   show('Check '+y,'<img class="zoom" alt="Check against photo" src="'+ticket.url+'"><label for="entry">Qualified research expenses · '+y+'</label><div class="edit">$<input autocomplete="off" type="text" inputmode="decimal" id="entry" placeholder="Enter the amount shown" maxlength="18" value="'+(old??'')+'"></div><div id="status" class="inside" aria-live="polite">Check against photo</div>'+paired(cta('accept','Use this amount')));
   const input=$('entry');
@@ -127,10 +173,17 @@ function accept(){
 $('upload').onchange=e=>{
  const f=e.target.files[0];e.target.value='';
  if(!f||bridge||!sheet.open)return;
- if(f.size>12582912||!/^image\/(jpeg|png|webp)$/.test(f.type))return show('Try another photo','<p>JPEG, PNG or WebP · 12 MB max.</p>');
+ if(f.size>12582912||!/^image\/(jpeg|png|webp)$/.test(f.type))return show('Try another photo','<p>JPEG, PNG or WebP · 12 MB max.</p>'+paired(cta('photo','Try again','cam')));
  loadPhoto(URL.createObjectURL(f),uploadYear);
 };
 async function command(cmd){
+ if(cmd==='client'&&!bridge){mode='client';render();return}
+ if(cmd==='specialist'&&!bridge){
+  mode='reviewer';year=calc().missing[0]||2023;render();
+  if(photos[year]&&values[year]==null)return loadPhoto(photos[year],year,true);
+  return;
+ }
+ if(cmd==='help'&&!bridge)return show('Not sure what to send?','<img class="zoom" src="sample.jpg" alt="Synthetic 2023 Form 6765 extract showing line 28 and $180,000"><p>Look for the 2023 total on line 28 of this sample. Your specialist checks the amount.</p>'+paired(cta('scan','Try this sample','scan')));
  if(cmd==='close'){pending=null;sheet.close();return}
  if(cmd==='info')return show('2025 · 6765 / 24',$('scope').innerHTML);
  if(cmd==='math')return show('2025 · 6765 / 24',breakdown()+$('scope').innerHTML);
@@ -164,23 +217,22 @@ async function command(cmd){
  if(cmd.startsWith('pick')&&years.includes(+cmd.slice(4)))return choose(+cmd.slice(4));
  switch(cmd){
   case 'save':return save();
-  case 'confirm':return edit(defaults[year]);
+  case 'confirm':return photos[year]?loadPhoto(photos[year],year,true):edit(defaults[year]);
   case 'sample':return edit(180000);
   case 'zero':return edit(0);
+  case 'swap':return show('Switch sample?','<p>This replaces the 2023 photo with the simulated zero-expense record and clears any previous review.</p>'+paired(cta('zero','Switch sample to $0')));
   case 'remove':return edit(null);
-  case 'photo':return choose(year);
+  case 'photo':case 'replace':return choose(mode==='client'?2023:year);
   case 'upload':return $('upload').click();
   case 'scan':return loadPhoto('sample.jpg',2023);
   case 'quick':return show('Quick estimate','<p>2022–24 · '+promptText+'</p><div class="reviewline"><span>2025</span>$240,000</div><div class="reviewline"><span>2023 · Sample B</span>$0</div>'+paired(cta('preview','Reset to try $0')));
-  case 'preview':reset();values[2022]=values[2024]=null;return edit(0);
+  case 'preview':reset();mode='reviewer';values[2022]=values[2024]=null;return edit(0);
   case 'sms':return show('Text START · Demo','<p>Text START, not documents.</p>'+cta('start','START','','sms'));
   case 'start':return show('Text START · Demo','<div class="sms" style="width:max-content">START</div><div class="reply">2022–24 · '+promptText+btn('photo','','Open portal','',true)+'</div><p class="inside">Simulated · Never text tax records.</p>');
  }
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!b.disabled)command(b.dataset.do)});
 sheet.addEventListener('cancel',()=>{pending=null});
-window.addEventListener('resize',()=>requestAnimationFrame(wire));
-$('stage').addEventListener('animationend',e=>{if(e.animationName==='page')wire()});
 async function init(){
  if(!bridge&&!location.pathname.endsWith('/desk/'))return reset();
  try{

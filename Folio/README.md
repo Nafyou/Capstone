@@ -1,10 +1,8 @@
 # Folio
 
-**A missing page looks a lot like a zero. Here, the difference is $6,600.**
+**One more document. Then you can get back to your day.**
 
-A company sends over three years of records. The reviewer needs four. Before anyone finishes the calculation, can they spot the one question worth sending back?
-
-> What were your qualified research expenses in 2023? If there were none, please confirm that. Otherwise, share the workpaper showing the total.
+Folio shows a client what’s already on file and what’s still needed. A specialist can check the evidence and calculation separately. A missing page must not be mistaken for a zero. In this practice case, confirmed expenses of $180,000 versus $0 change the estimate by $6,600.
 
 [**Open a reviewed sample PDF →**](relay/Folio-sample.pdf)
 
@@ -16,10 +14,10 @@ A company sends over three years of records. The reviewer needs four. Before any
 python3 -m http.server 8765 --bind 127.0.0.1 --directory dist
 ```
 
-1. Start with the gap in 2023. The dash is deliberate.
-2. Check the sample showing **$180,000**. Trace the result to the page, mark it reviewed and save the workpaper.
-3. Switch to the other sample, which confirms **$0**. The calculation changes and the app clears the previous review. Files you saved earlier won’t update.
-4. Try **Quick estimate**. One confirmed prior zero settles the formula, even if the other two years are missing. You can preview the number. You still can’t mark it reviewed.
+1. In the client view, find the one missing 2023 document. Try the sample instead of searching for your own records.
+2. Open the specialist view. Check the **$180,000** sample against its source, mark the case reviewed and save the practice workpaper.
+3. Change the evidence to the confirmed **$0** sample. The amount changes and the app clears the previous review. Saved files won’t update.
+4. Try **Quick estimate**. One confirmed prior zero settles the formula, even if the other two years are missing. You can preview the number but can’t mark it reviewed.
 
 | 2023 evidence | What the reviewer can show | 2025 Form 6765, line 24 |
 |---|---|---:|
