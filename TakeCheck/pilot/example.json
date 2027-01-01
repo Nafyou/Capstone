@@ -1,0 +1,126 @@
+{
+  "format": "takecheck-handoff-v1",
+  "synthetic": true,
+  "queue_sha256": "70a8d1dfa5a269c8cbe5ef8e1e1ea333a7b3236a280a2008c1386c565062cf8c",
+  "exports": [
+    {
+      "file": 1,
+      "sha256": "696ea50e9c88579b3834162f7809d5bd198e4750725199997511e432c5dc9aa3"
+    },
+    {
+      "file": 2,
+      "sha256": "9dc13ca6d0de203a84b46ec0a341b33dec6f433838233607e94f0e73542c0ec0"
+    }
+  ],
+  "summary": {
+    "windows": 6,
+    "needs_attention": 4,
+    "stale_votes": 0,
+    "counts": {
+      "repeated": 1,
+      "conflict": 1,
+      "review": 1,
+      "keep": 2,
+      "missing": 1
+    }
+  },
+  "next": "reconcile",
+  "issues": [],
+  "stale": [],
+  "windows": [
+    {
+      "episode": "2",
+      "start": 60,
+      "frame": 75,
+      "end": 90,
+      "kind": "flag",
+      "votes": [
+        {
+          "file": 1,
+          "row": 1,
+          "decision": "keep"
+        },
+        {
+          "file": 2,
+          "row": 1,
+          "decision": "keep"
+        }
+      ],
+      "status": "repeated"
+    },
+    {
+      "episode": "3",
+      "start": 106,
+      "frame": 121,
+      "end": 136,
+      "kind": "flag",
+      "votes": [
+        {
+          "file": 1,
+          "row": 2,
+          "decision": "inspect"
+        },
+        {
+          "file": 2,
+          "row": 2,
+          "decision": "keep"
+        }
+      ],
+      "status": "conflict"
+    },
+    {
+      "episode": "4",
+      "start": 76,
+      "frame": 91,
+      "end": 106,
+      "kind": "flag",
+      "votes": [
+        {
+          "file": 1,
+          "row": 3,
+          "decision": "review"
+        }
+      ],
+      "status": "review"
+    },
+    {
+      "episode": "0",
+      "start": 35,
+      "frame": 50,
+      "end": 65,
+      "kind": "flag",
+      "votes": [
+        {
+          "file": 1,
+          "row": 4,
+          "decision": "keep"
+        }
+      ],
+      "status": "keep"
+    },
+    {
+      "episode": "1",
+      "start": 35,
+      "frame": 50,
+      "end": 65,
+      "kind": "flag",
+      "votes": [
+        {
+          "file": 2,
+          "row": 3,
+          "decision": "keep"
+        }
+      ],
+      "status": "keep"
+    },
+    {
+      "episode": "7",
+      "start": 19,
+      "frame": 34,
+      "end": 49,
+      "kind": "control",
+      "votes": [],
+      "status": "missing"
+    }
+  ]
+}

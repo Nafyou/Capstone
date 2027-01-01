@@ -1,0 +1,32 @@
+{
+  "format": "takecheck-review-v1",
+  "source": "Synthetic demo",
+  "synthetic": true,
+  "decisions": [
+    {
+      "episode": "2",
+      "frame": 75,
+      "start": 60,
+      "end": 90,
+      "decision": "keep",
+      "elapsed_ms": 3000
+    },
+    {
+      "episode": "3",
+      "frame": 121,
+      "start": 106,
+      "end": 136,
+      "decision": "keep",
+      "elapsed_ms": 3000
+    },
+    {
+      "episode": "1",
+      "frame": 50,
+      "start": 35,
+      "end": 65,
+      "decision": "keep",
+      "elapsed_ms": 3000
+    }
+  ],
+  "unreviewed": 3
+}
