@@ -1,9 +1,15 @@
 # Proofstack
-### Did we just buy the robot kits twice?
+<img align="right" width="175" src="stage/kit.svg" alt="A blue classroom robot in its shipping box">
 
-A school orders one set of robotics kits. The supplier times out. Two people are looking at the same spinner. One is about to lose access. Should they try again?
+### Did I just order the kits twice?
+
+Ms. Rivera has enough money for one class set of robot kits. She clicks Buy. The page freezes. If she orders again, she might pay twice. If she walks away, her students might have nothing to build on Monday.
+
+**Try it:** open [stage/index.html](stage/index.html) locally with its sibling files. Pick **Retry order** to see the two possible outcomes. Now try **Check receipt**, hand off the case, change shifts and simulate the original receipt arriving. [Why we designed it this way](DESIGN.md).
 
 **A receipt can still be valid after the right to read it expires.** Keep those decisions separate.
+
+<br clear="right">
 
 ![Animated diagram of the two access groups during a permission change](pressure.gif)
 
@@ -11,7 +17,7 @@ This is an independent fault lab built with AI coding assistance. The story is f
 
 ## Spend 90 seconds here
 
-Download the project, open **stage/index.html** and choose what to do after a timeout. The browser is a teaching model; the raw trials run separately below. If reading the source, start with [the five-event trace](interlock/interlock.py). Move one event and watch the correct audience change.
+The browser is a teaching model; the raw trials run separately below. If reading the source, start with [the five-event trace](interlock/interlock.py). Move one event and watch the correct audience change.
 
 | Question | Try it | What the fixture actually showed |
 | --- | --- | --- |
