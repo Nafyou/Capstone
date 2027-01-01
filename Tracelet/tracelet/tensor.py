@@ -96,7 +96,13 @@ class Tensor:
     __rmul__ = __mul__
 
     def __truediv__(self, other):
-        return self._binary(other, np.divide, lambda g, a, b: (g/b, -g*a/b/b))
+        def vjp(g, a, b):
+            # Scale by the denominator before multiplying; g*a can overflow
+            # or underflow even when the final gradients are representable.
+            scaled_seed = g / b
+            return scaled_seed, -scaled_seed * (a / b)
+
+        return self._binary(other, np.divide, vjp)
 
     def __rtruediv__(self, other):
         return Tensor.wrap(other) / self

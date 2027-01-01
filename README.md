@@ -1,5 +1,13 @@
 # Three experiments in robot learning
 
+**Would you clear this crossing?** One robot, one pedestrian. The two snapshots look fine. The missing 354 milliseconds change the answer.
+
+![Synthetic replay of two apparently clear snapshots with a missed overlap between them](FrameCheck/crossing.gif)
+
+[Close Call](CloseCall/) is the interactive version. Download this branch and open `CloseCall/index.html` locally. Try 1 Hz and 1.5 Hz. More frames can still miss the event if their timing shifts.
+
+## Reproduce the experiments
+
 Each one comes with a small scenario, executable code, and tests. Everything runs on CPU. No hardware, real customer data or account required.
 
 | Start with a question | Run from its folder | What surprised us |

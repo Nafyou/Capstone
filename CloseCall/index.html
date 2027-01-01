@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ed">
+<title>Close Call • A robot crossing experiment by Nafew Mustafa</title>
+<link rel="stylesheet" href="style.css">
+<header><strong><i aria-hidden="true">✳</i> Close Call</strong><span>Robotics field notes <b>/</b> 01</span></header>
+<main>
+<section id="replay">
+<div class="intro">
+<p class="tag">01 &nbsp; / &nbsp; FrameCheck</p>
+<h1>Would you clear <em>this robot?</em></h1>
+<p>Two seconds. Two snapshots. A robot rolls east while a pedestrian walks north. Both move at constant speed. Do they touch?</p>
+</div>
+<div class="player">
+<svg id="scene" viewBox="0 0 540 540" role="img" aria-label="Top-down crossing with a green robot traveling right and orange walker traveling up. Faded outlines mark their final positions.">
+<defs>
+<pattern id="tiles" width="44" height="44" patternUnits="userSpaceOnUse" x="6" y="6"><rect width="44" height="44" fill="#19393c" stroke="#244549"/></pattern>
+<pattern id="stripes" patternUnits="userSpaceOnUse" width="12" height="20"><rect width="6" height="20" fill="#466260"/></pattern>
+<g id="block">
+<path d="M0 0H189V145Q189 189 145 189H0" fill="#345456" stroke="#7c9792" stroke-width="2"/>
+<path d="M0 0H180V145Q180 180 145 180H0" fill="#284749" stroke="#152f32" stroke-width="2"/>
+<path d="M0 155H133Q155 155 155 133V0H0" fill="#102a30"/>
+<path d="M0 137H115Q137 137 137 115V0H0" fill="#365556" stroke="#617976"/>
+<path d="M0 126H112Q126 126 126 112V0" fill="none" stroke="#264347" stroke-width="3"/>
+<path d="M159 228H134M159 312H134" stroke="#7c9592" stroke-width="3"/>
+<rect x="193" y="120" width="8" height="44" fill="#97afaa" rx="3"/>
+<circle cx="162" cy="161" r="9" fill="#94a29a" stroke="#304a4c" stroke-width="4"/>
+</g>
+<g id="leaf"><circle cx="4" cy="7" r="27" fill="#0d282b"/><circle r="25" fill="#466e5a" stroke="#709578"/><path d="M-17 12Q-9 5 -3 3L14 -13M-6 5L-11 -16M2 -1L17 7" stroke="#2b5546" stroke-width="3" fill="none"/></g>
+<g id="bot"><rect x="-19" y="-24" width="32" height="48" rx="7" fill="#071f23"/><rect x="-23" y="-19" width="46" height="38" rx="12" fill="#c3fb73"/><rect x="6" y="-13" width="10" height="26" rx="5" fill="#0a2c2e"/><circle cx="11" cy="-6" r="2" fill="white"/><circle cx="11" cy="6" r="2" fill="white"/><path d="M-13 -6L-6 0L-13 6" fill="none" stroke="#607f42" stroke-width="3"/></g>
+<g id="ped"><rect x="-16" y="-6" width="32" height="15" rx="7" fill="#ff985e" stroke="#572c22" stroke-width="2"/><circle r="10" fill="#ffbf83" stroke="#7d402c" stroke-width="2"/><path d="M-9 -3Q0 3 9 -3A9 9 0 0 1 -9 -3" fill="#683929"/></g>
+</defs>
+<rect width="540" height="540" fill="url(#tiles)"/>
+<use href="#block"/><use href="#block" transform="rotate(90 270 270)"/><use href="#block" transform="rotate(180 270 270)"/><use href="#block" transform="rotate(270 270 270)"/>
+<use href="#leaf" x="96" y="146"/><use href="#leaf" x="146" y="99"/><use href="#leaf" x="393" y="444"/><use href="#leaf" x="441" y="393"/>
+<path d="M212 0V136M328 0V136M212 540V404M328 540V404" stroke="#486a68" stroke-width="2" stroke-dasharray="12 8"/>
+<rect x="210" y="187" width="120" height="26" fill="url(#stripes)"/><rect x="210" y="327" width="120" height="26" fill="url(#stripes)"/>
+<path d="M94 270H446" stroke="#c3fb73" stroke-dasharray="5 6" stroke-width="2"/>
+<path d="M270 446V94" stroke="#ff985e" stroke-dasharray="5 6" stroke-width="2"/>
+<path d="M184 263L191 270L184 277M362 263L369 270L362 277" fill="none" stroke="#c3fb73" stroke-width="3"/>
+<path d="M263 354L270 347L277 354M263 176L270 169L277 176" fill="none" stroke="#ff985e" stroke-width="3"/>
+<g id="samples"></g>
+<g id="robot"><circle id="radius" fill="#c3fb73" fill-opacity=".15" stroke="#c3fb73" stroke-width="2"/><use href="#bot"/></g>
+<g id="walker"><circle r="17.6" fill="#ff985e" fill-opacity=".2" stroke="#ff985e" stroke-width="2"/><use href="#ped"/></g>
+<circle id="alarm" cx="270" cy="270" r="46" fill="none" stroke="#ff8667" stroke-width="4" stroke-dasharray="6 4" opacity="0"/>
+<g font-family="monospace" font-size="19" fill="#f5f8ee">
+<text x="24" y="39" id="time">0.000 s</text><text x="516" y="39" text-anchor="end" id="state">SNAPSHOT</text>
+<text x="24" y="508" fill="#c3fb73">Robot →</text><text x="516" y="508" text-anchor="end" fill="#ffad80">Walker ↑</text>
+</g>
+</svg>
+<div class="transport"><button id="play">Next frame</button><div class="track"><input id="scrub" type="range" aria-label="Replay time in milliseconds" min="0" max="2000" value="0" step="2000"><div id="ticks"></div></div></div>
+</div>
+<div class="decision">
+<div id="vote"><div class="row"><button id="safe">Clear to go</button><button id="hit">They touch</button></div><p class="note">Pick a verdict to unlock the full replay.</p></div>
+<div id="answer" hidden>
+<h2 id="result" tabindex="-1"></h2>
+<p id="explain"></p>
+<div class="metrics"><span>Sampled gap<strong id="sampleGap"></strong></span><span>Continuous gap<strong id="exactGap"></strong></span></div>
+<label>Sample rate <output id="hz"></output><input id="rate" type="range" min="1" max="12" value="1" aria-label="Intervals in two seconds"></label>
+<label>Robot radius <output id="size"></output><input id="rad" type="range" min="30" max="60" value="30" aria-label="Robot radius in centimeters"></label>
+<p class="note">Try 1 Hz, then 1.5 Hz. The extra sample can hide the contact again. Negative gaps mean overlap.</p>
+<div class="row"><button id="center">Closest approach</button><button id="reset">Reset</button></div>
+</div>
+</div>
+</section>
+<section id="budget">
+<p class="tag">02 &nbsp; / &nbsp; CrowdProbe</p>
+<h2>Which crossings would you <em>test first?</em></h2>
+<p>Now imagine 192 possible scenes with two pedestrians each. You can simulate just 24. Pick the strategy you think will uncover the most contacts.</p>
+<div id="choices"></div>
+<div id="findings" hidden>
+<h3 id="headline" tabindex="-1"></h3>
+<p id="observed"></p>
+<label>Inspect a pool <output id="seed"></output><input type="range" min="0" max="32" value="0" id="pool"></label>
+<p>A simple braking estimate won in every pool. It favors short sight lines, weak brakes and walkers arriving near the robot. The adaptive strategy spends some tests exploring unfamiliar scenes instead.</p>
+<p class="note">These counts measure how well we hunt for failures, not how often a robot would crash. Similar failures count separately. The braking rule was added after seeing the other results, so it needs a fresh test.</p>
+</div>
+</section>
+<details><summary>How the experiments work</summary>
+<p>FrameCheck: Only the robot and walker from 0 to 2 seconds are shown. Both travel 4 m. The walker’s radius is 0.20 m. The original robot radius is 0.30 m. Changing the controls creates hypothetical replays, not new sensor readings.</p>
+<p>At time t, the center distance is √8 × |t − 1| metres. Subtract both radii for clearance. Contact includes tangency. We compare equally spaced snapshots including both endpoints with the exact minimum at 1 second. Real paths can curve between measurements.</p>
+<p>CrowdProbe: a separate simulated braking experiment, not a replay of this crossing. Each strategy picks 24 distinct scenes per pool. Only simulator calls count toward the budget. The bars show contact cases out of 24. Slide to zero for the mean of all 32 pools. Neither study involves hardware or certifies safety.</p>
+</details>
+</main>
+<footer>Close Call &nbsp; / &nbsp; Nafew Mustafa <span>Two synthetic experiments</span></footer>
+<script src="data.js"></script><script src="app.js"></script>
+</html>

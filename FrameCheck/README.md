@@ -6,6 +6,8 @@ FrameCheck compares frame-by-frame clearance with the exact closest approach of 
 
 Open **index.html** locally to scrub through the included synthetic crossing. Click **Closest**, switch pairs, or select an episode. The replay stretches the full log to nine seconds; the clock displays simulation time.
 
+![Two sampled frames miss 0.354 seconds of modeled overlap.](crossing.gif)
+
 ## Reproduce it
 
 Python 3.9+ with the standard library. Run from this directory:

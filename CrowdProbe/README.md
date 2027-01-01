@@ -81,3 +81,37 @@ print(trace[:3])  # [seconds, robot x, pedestrian A y, pedestrian B y, robot spe
 [HuNavSim](https://github.com/robotics-upo/hunav_sim) provides ROS 2 human behavior models, configurable behavior trees and evaluation tools. CrowdProbe asks a narrower question upstream: **which experiments deserve a simulator run?** This is independent code, not a fork, ROS adapter, replacement or head-to-head comparison.
 
 A useful next test: freeze these selectors, then change the controller and add pedestrians who react to the robot. Feed observed clearance back through the `evaluate` callback. Measure whether the physics advantage survives and whether multiple hits collapse into one failure mechanism. No physical robot, human study or safety validation is implied.
+
+## New-seed replication: did the result generalize?
+
+We froze all four selectors and the simulator, then repeated the same
+experiment on 32 fresh pool seeds (1000–1031), without changing any weights,
+budgets or scenario ranges. This is a new-seed replication, **not** a test on
+different dynamics, controllers, pedestrian behavior or hardware. The seed
+range was chosen before this replication run; it is not a preregistered study.
+
+```sh
+python3 replicate.py --output replication.json
+python3 -m unittest -v
+```
+
+| Policy | Discovery seeds: mean hits / 24 | New seeds: mean hits / 24 | New seeds: mean first-hit index |
+|:--|--:|--:|--:|
+| Physics | 22.72 | 23.03 | 1.00 |
+| Adaptive | 6.41 | 6.16 | 5.94 |
+| Uniform | 4.44 | 5.66 | 5.75 |
+| Fixed | 4.03 | 4.47 | 6.31 |
+
+The adaptive-vs-uniform paired advantage fell from **1.97** extra cases to
+just **0.50** cases (paired SD 3.19; 16 wins, 2 ties, 14 losses). Thus
+we would not claim robust superiority over random search. The physics rule
+beat adaptive in every new trial as well as every original trial.
+Its advantage is still specific to this deliberately simple,
+kinematic crossing model and case-counting objective: many contact cases
+can represent one bug. New-seed performance does not establish real-world
+safety or superiority to other social navigation simulators.
+
+The discovery and replication results remain separate. See
+[replication.json](replication.json) for all paired observations and ordered
+queries, including a SHA-256 digest of the exact simulator source used.
+Another 3,072 charged evaluations were run, for 6,144 across both studies.

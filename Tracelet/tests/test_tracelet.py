@@ -35,6 +35,17 @@ class TensorTests(unittest.TestCase):
         np.testing.assert_allclose(z.grad, [[-1.5], [-1.5]])
         self.assertAlmostEqual(a.grad, -6.25)
 
+    def test_division_gradient_avoids_unnecessary_overflow_and_underflow(self):
+        for magnitude in (1e200, 1e-200):
+            with self.subTest(magnitude=magnitude):
+                numerator = Tensor(magnitude)
+                denominator = Tensor(magnitude)
+                result = numerator / denominator
+                self.assertEqual(result.data.item(), 1.)
+                result.backward(magnitude)
+                self.assertEqual(numerator.grad.item(), 1.)
+                self.assertEqual(denominator.grad.item(), -1.)
+
     def test_numpy_left_and_chain(self):
         x = Tensor([.1, .2])
         (2. / (np.ones(2) - x).tanh()).mean().backward()
