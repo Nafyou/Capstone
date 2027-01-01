@@ -1,0 +1,275 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 488" role="img" aria-labelledby="title desc">
+<title id="title">ShiftGlass: all 116 jobs completed on both days, but on-time completion rose from 88 to 116</title>
+<desc id="desc">KTH MoRoOp laboratory dataset, first July 28 2026 evening shift, then July 29 morning. Each filled mint circle is one on-time successful job, each coral diamond is one late successful job. Jobs are grouped by outcome, not chronological. First shift: 88 circles and 28 diamonds. Second shift: 116 circles, no diamonds.</desc>
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#0d1424"/><stop offset="1" stop-color="#080b14"/></linearGradient>
+<radialGradient id="halo"><stop stop-color="#35d4bf" stop-opacity=".16"/><stop offset="1" stop-color="#35d4bf" stop-opacity="0"/></radialGradient>
+<linearGradient id="mint" x2="1" y2="1"><stop stop-color="#ccfff4"/><stop offset="1" stop-color="#55d7c7"/></linearGradient>
+<linearGradient id="coral" x2="1" y2="1"><stop stop-color="#ffb49d"/><stop offset="1" stop-color="#f67b81"/></linearGradient>
+</defs>
+<rect x="1" y="1" width="758" height="486" rx="22" fill="url(#bg)" stroke="#3c4a64"/>
+<ellipse cx="568" cy="270" rx="200" ry="188" fill="url(#halo)"/>
+<path d="M380 38v396" stroke="#3b475c" stroke-width="1"/>
+<g fill="#dce7f2" font-family="system-ui, sans-serif">
+<!-- date / shift icons -->
+<g transform="translate(37 37)"><path d="M15 1a14 14 0 1 0 11 21A14 14 0 0 1 15 1Z" fill="#a5b7dc"/><circle cx="27" cy="6" r="2" fill="#a5b7dc"/><circle cx="34" cy="14" r="1.5" fill="#a5b7dc"/></g>
+<text x="83" y="56" font-size="20" font-weight="600" letter-spacing="1">2026·07·28</text>
+<g transform="translate(417 38)" fill="none" stroke="#f6ce8c" stroke-width="2.3" stroke-linecap="round"><circle cx="15" cy="14" r="7"/><path d="M15 1v4m0 18v4M2 14h4m18 0h4M6 5l3 3m12 12 3 3M6 23l3-3M21 8l3-3"/></g>
+<text x="460" y="56" font-size="20" font-weight="600" letter-spacing="1">2026·07·29</text>
+<!-- identical completions as primary contrast -->
+<g transform="translate(38 78)"><rect width="32" height="32" rx="9" fill="#173c3d" stroke="#306b63"/><path d="m8 16 6 6 10-13" fill="none" stroke="#9decdc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="80" y="102" font-size="27" font-weight="700">116/116</text>
+<g transform="translate(418 78)"><rect width="32" height="32" rx="9" fill="#173c3d" stroke="#306b63"/><path d="m8 16 6 6 10-13" fill="none" stroke="#9decdc" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></g>
+<text x="460" y="102" font-size="27" font-weight="700">116/116</text>
+<!-- clock figures -->
+<g transform="translate(38 134)" stroke="#9ee6d5" fill="none" stroke-width="2.3" stroke-linecap="round"><circle cx="15" cy="15" r="13"/><path d="M15 7v9l6 3"/></g>
+<text x="79" y="166" font-size="46" font-weight="740" fill="#91e5d5" letter-spacing="-2">88<tspan font-size="23" font-weight="540" fill="#8ca6ba" letter-spacing="0">/116</tspan></text>
+<g transform="translate(418 134)" stroke="#b9fff0" fill="none" stroke-width="2.3" stroke-linecap="round"><circle cx="15" cy="15" r="13"/><path d="M15 7v9l6 3"/></g>
+<text x="459" y="166" font-size="46" font-weight="740" fill="#b9fff0" letter-spacing="-2">116<tspan font-size="23" font-weight="540" fill="#8ca6ba" letter-spacing="0">/116</tspan></text>
+<text x="39" y="190" font-size="16" fill="#8fa6ba">75.9%</text>
+<text x="419" y="190" font-size="16" fill="#8fa6ba">100%</text>
+</g>
+
+<g id="evening" aria-label="88 on time, 28 late">
+<circle class="on-time" cx="49" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="74" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="99" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="124" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="149" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="174" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="199" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="224" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="249" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="274" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="299" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="324" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="49" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="74" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="99" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="124" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="149" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="174" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="199" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="224" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="249" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="274" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="299" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="324" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="49" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="74" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="99" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="124" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="149" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="174" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="199" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="224" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="249" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="274" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="299" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="324" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="49" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="74" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="99" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="124" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="149" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="174" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="199" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="224" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="249" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="274" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="299" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="324" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="49" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="74" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="99" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="124" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="149" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="174" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="199" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="224" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="249" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="274" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="299" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="324" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="49" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="74" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="99" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="124" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="149" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="174" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="199" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="224" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="249" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="274" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="299" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="324" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="49" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="74" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="99" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="124" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="149" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="174" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="199" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="224" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="249" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="274" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="299" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="324" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="49" cy="360" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="74" cy="360" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="99" cy="360" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="124" cy="360" r="6.75" fill="url(#mint)"/>
+<path class="late" d="M149 352L157 360 149 368 141 360Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M174 352L182 360 174 368 166 360Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M199 352L207 360 199 368 191 360Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M224 352L232 360 224 368 216 360Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M249 352L257 360 249 368 241 360Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M274 352L282 360 274 368 266 360Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M299 352L307 360 299 368 291 360Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M324 352L332 360 324 368 316 360Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M49 372L57 380 49 388 41 380Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M74 372L82 380 74 388 66 380Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M99 372L107 380 99 388 91 380Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M124 372L132 380 124 388 116 380Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M149 372L157 380 149 388 141 380Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M174 372L182 380 174 388 166 380Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M199 372L207 380 199 388 191 380Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M224 372L232 380 224 388 216 380Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M249 372L257 380 249 388 241 380Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M274 372L282 380 274 388 266 380Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M299 372L307 380 299 388 291 380Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M324 372L332 380 324 388 316 380Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M49 392L57 400 49 408 41 400Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M74 392L82 400 74 408 66 400Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M99 392L107 400 99 408 91 400Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M124 392L132 400 124 408 116 400Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M149 392L157 400 149 408 141 400Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M174 392L182 400 174 408 166 400Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M199 392L207 400 199 408 191 400Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+<path class="late" d="M224 392L232 400 224 408 216 400Z" fill="url(#coral)" stroke="#ffd1c2" stroke-width=".45"/>
+</g>
+<g id="morning" aria-label="116 on time, 0 late">
+<circle class="on-time" cx="429" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="454" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="479" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="504" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="529" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="554" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="579" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="604" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="629" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="654" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="679" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="704" cy="220" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="429" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="454" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="479" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="504" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="529" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="554" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="579" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="604" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="629" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="654" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="679" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="704" cy="240" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="429" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="454" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="479" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="504" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="529" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="554" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="579" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="604" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="629" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="654" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="679" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="704" cy="260" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="429" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="454" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="479" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="504" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="529" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="554" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="579" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="604" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="629" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="654" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="679" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="704" cy="280" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="429" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="454" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="479" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="504" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="529" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="554" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="579" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="604" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="629" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="654" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="679" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="704" cy="300" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="429" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="454" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="479" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="504" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="529" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="554" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="579" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="604" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="629" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="654" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="679" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="704" cy="320" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="429" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="454" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="479" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="504" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="529" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="554" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="579" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="604" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="629" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="654" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="679" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="704" cy="340" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="429" cy="360" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="454" cy="360" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="479" cy="360" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="504" cy="360" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="529" cy="360" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="554" cy="360" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="579" cy="360" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="604" cy="360" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="629" cy="360" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="654" cy="360" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="679" cy="360" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="704" cy="360" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="429" cy="380" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="454" cy="380" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="479" cy="380" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="504" cy="380" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="529" cy="380" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="554" cy="380" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="579" cy="380" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="604" cy="380" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="629" cy="380" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="654" cy="380" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="679" cy="380" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="704" cy="380" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="429" cy="400" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="454" cy="400" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="479" cy="400" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="504" cy="400" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="529" cy="400" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="554" cy="400" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="579" cy="400" r="6.75" fill="url(#mint)"/>
+<circle class="on-time" cx="604" cy="400" r="6.75" fill="url(#mint)"/>
+</g>
+<path d="M26 431H734" stroke="#3b475c" stroke-width="1"/>
+<g font-family="system-ui, sans-serif" font-size="15" fill="#a7b6ca">
+<circle cx="40" cy="450" r="6" fill="url(#mint)"/><path d="M58 450l4 4 7-8" stroke="#92eddb" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<path d="M96 443l7 7-7 7-7-7Z" fill="url(#coral)"/><g transform="translate(111 441)" stroke="#ffab98" stroke-width="1.8" fill="none" stroke-linecap="round"><circle cx="8" cy="8" r="7"/><path d="M8 3v6l4 2"/></g>
+<text x="735" y="455" text-anchor="end" font-size="13.5" letter-spacing=".2em">KTH · MoRoOp · CC BY 4.0</text>
+<text x="25" y="475" font-size="12" fill="#8194ab">Klein et al.</text>
+</g></svg>

@@ -14,6 +14,16 @@ node test.mjs
 
 See [AUDIT.md](AUDIT.md) for the service audit, [DEMO.md](DEMO.md) for the wordless interface, and [PAYBACK.md](PAYBACK.md) for the separate ownership-cost and payback analysis. Download the example from the document icon or use [example.csv](example.csv). The fixture is **synthetic**, not measurements from a vendor or physical robot.
 
+## What a perfect success rate can hide
+
+![Two equally successful shifts, 28 fewer late jobs on the second](comparison.svg)
+
+Every kit job in both shifts succeeded. The evening of July 28 had 88 of 116 jobs on time; the morning of July 29 had 116 of 116. A dashboard reporting only task success would make these shifts indistinguishable. Each mark is a genuine job, grouped by outcome, not in time order. These are two observed runs in the KTH MoRoOp laboratory dataset; they do not establish why the difference occurred or prove an intervention worked. [Data: Klein et al., CC BY 4.0](https://huggingface.co/datasets/Self-Organizing-Production-Logistics/MoRoOp/tree/f453772c9d209988df2f171bb3e5a5f3443d9fa5). See [the deadline audit](DEADLINES.md) and [pool experiments](POOL.md).
+
+**Across all nine shifts**, 144 of the 190 late successes were already past due when they started. Check the time before motion as well as the motion itself. The [dataset paper](https://arxiv.org/abs/2610.02428) describes the generated deadlines.
+
+The browser compares two **independent** queues. If software versions share a support team, use the [shared-desk CLI](POOL.md) with concurrent logs instead. Neither replay predicts new completion outcomes.
+
 ## Common schema
 Exactly two release identifiers, one task per row, comma-separated UTF-8 with header (quoted strings supported). Input order breaks simultaneous-request ties. All numeric fields are finite, nonnegative seconds, at most 1e9. The parser caps input at 20,000 tasks / 4 MB in the UI.
 
