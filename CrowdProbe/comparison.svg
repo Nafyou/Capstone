@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="260" viewBox="0 0 840 260" font-family="sans-serif" fill="#edf5ec">
+<rect width="840" height="260" rx="18" fill="#101713"/>
+<text x="30" y="40" font-size="22" font-weight="bold">Contact cases found in 24 tests</text>
+<text x="810" y="40" text-anchor="end" font-size="18" fill="#bdc7c0">32 paired pools</text>
+<text x="30" y="85" font-size="20">Braking rule</text><rect x="176" y="67" width="552" height="22" rx="6" fill="#29352e"/><rect x="176" y="67" width="522.53125" height="22" rx="6" fill="#c0fa9b"/><text x="810" y="85" text-anchor="end" font-size="20">22.72</text>
+<text x="30" y="131" font-size="20">Adaptive</text><rect x="176" y="113" width="552" height="22" rx="6" fill="#29352e"/><rect x="176" y="113" width="147.34375" height="22" rx="6" fill="#ffb672"/><text x="810" y="131" text-anchor="end" font-size="20">6.41</text>
+<text x="30" y="177" font-size="20">Random</text><rect x="176" y="159" width="552" height="22" rx="6" fill="#29352e"/><rect x="176" y="159" width="102.0625" height="22" rx="6" fill="#afbcb6"/><text x="810" y="177" text-anchor="end" font-size="20">4.44</text>
+<text x="30" y="223" font-size="20">Fixed</text><rect x="176" y="205" width="552" height="22" rx="6" fill="#29352e"/><rect x="176" y="205" width="92.71875" height="22" rx="6" fill="#afbcb6"/><text x="810" y="223" text-anchor="end" font-size="20">4.03</text>
+</svg>

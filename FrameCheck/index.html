@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FrameCheck · Motion audit</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:24px 5%;max-width:1120px;background:#10151e;color:#eff5fb;font:16px system-ui}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,label,output{font:13px monospace;color:#a6bbce}header{border-bottom:1px solid #344355;padding-bottom:20px}
+h1{letter-spacing:-.04em;font-size:clamp(30px,5vw,54px);margin:24px 0 6px}p{color:#b8c7d9;line-height:1.55}
+main{display:grid;grid-template-columns:1.6fr 1fr;gap:22px;margin-top:24px}
+article,aside{background:#192331;border:1px solid #334152;border-radius:18px;padding:18px;min-width:0}
+button,select{background:#25364a;color:white;border:1px solid #456079;font-size:15px;border-radius:9px;padding:12px;cursor:pointer;max-width:100%}
+button:hover{border-color:white}#play{background:#7deace;color:#0c2b29;font-weight:bold;min-width:82px}
+canvas{width:100%;display:block}input{width:100%;accent-color:#7deace;cursor:pointer;margin:14px 0;height:30px}
+b{color:#7deace}strong{color:#ff9878}#events button{display:block;width:100%;text-align:left;margin:8px 0}
+h2{font-size:18px;margin:20px 0 8px}.number{font:22px monospace;display:block;margin-top:4px}
+select{display:block;width:100%;margin:7px 0 18px}footer{margin:18px 0;color:#a6bbce;font-size:14px}
+@media(max-width:740px){main{grid-template-columns:1fr}body{padding:18px 4%}article,aside{padding:14px}}
+</style>
+<header><b>◉ &nbsp; FrameCheck</b><small>2D / OFFLINE REPLAY</small></header>
+<h1>Between the frames</h1><div id="headline"></div>
+<main><article>
+<div class="row"><small>TOP VIEW · metres</small><output id="status"></output></div>
+<canvas width="960" height="660" aria-label="Selected paths, sampled centers and moving discs"></canvas>
+<div class="row"><b id="first"></b><strong id="second"></strong></div>
+<input type="range" min="0" max="10000" aria-label="Replay position" id="slider">
+<div class="row"><button id="play">Play</button><button id="worst">Closest</button><output id="clock"></output></div>
+</article><aside>
+<label for="pair">AGENTS · closest first</label><select id="pair"></select>
+<div class="row"><div><small>Sampled min</small><span class="number" id="sample"></span></div>
+<div><small>Continuous min</small><strong class="number" id="swept"></strong></div></div>
+<h2>Threshold episodes</h2><div id="events"></div>
+<p>Tap an episode to inspect closest approach. Hollow dots mark recorded centers. The discs move at constant velocity between samples.</p>
+<small id="note"></small></aside></main>
+<footer>Gap = center distance minus both radii. Negative means overlap. A hidden episode touches the threshold only between samples. Interpolation is a model, not proof of physical contact.</footer>
+<script type="application/json" id="data">{"frames":[[0.0,{"robot":[-2.0,0.0],"walker":[0.0,-2.0],"guest":[2.0,1.5]}],[2.0,{"robot":[2.0,0.0],"walker":[0.0,2.0],"guest":[2.0,1.5]}],[3.0,{"robot":[2.0,1.2],"walker":[-1.0,2.0],"guest":[2.0,1.5]}],[4.0,{"robot":[1.0,1.2],"walker":[-2.0,2.0],"guest":[2.0,1.5]}]],"radii":{"robot":0.3,"walker":0.2,"guest":0.2},"report":{"frames":4,"agents":3,"margin_m":0.0,"max_step_s":2.0,"total":2,"hidden":1,"pairs":[{"agents":["robot","walker"],"sampled_m":2.3284271247461903,"gap_m":-0.49999999999999967,"closest_s":0.9999999999999999,"episodes":[{"start_s":0.823223304703363,"hidden":true,"gap_m":-0.49999999999999967,"closest_s":0.9999999999999999,"end_s":1.1767766952966368}]},{"agents":["guest","robot"],"sampled_m":-0.19999999999999996,"gap_m":-0.19999999999999996,"closest_s":3.0,"episodes":[{"start_s":2.8333333333333335,"hidden":false,"gap_m":-0.19999999999999996,"closest_s":3.0,"end_s":3.4}]},{"agents":["guest","walker"],"sampled_m":1.6615528128088304,"gap_m":1.6,"closest_s":1.75,"episodes":[]}]}}</script>
+<script>
+const $=id=>document.getElementById(id);
+const {frames,radii,report:r}=JSON.parse($('data').textContent);
+const start=frames[0][0], end=frames[frames.length-1][0], span=end-start;
+const fmt=x=>x.toFixed(3), m=x=>fmt(x)+' m';
+let pair,t=start,running=false,last;
+$('headline').textContent=r.hidden+' hidden / '+r.total+' total episodes across '+r.pairs.length+' pairs';
+$('note').textContent=r.frames+' frames · max step '+fmt(r.max_step_s)+' s · threshold '+m(r.margin_m);
+r.pairs.forEach((p,i)=>$('pair').add(new Option(p.agents.join('  /  '),i)));
+const ctx=document.querySelector('canvas').getContext('2d');
+const colors=['#7deace','#ff9878'];
+let scale,X,Y;
+function draw(){
+  let low=0, high=frames.length-1;
+  while(high-low>1){let mid=(low+high)>>1;if(frames[mid][0]<=t)low=mid;else high=mid}
+  const [s,a]=frames[low],[e,b]=frames[high],u=(t-s)/(e-s);
+  const now=pair.agents.map(n=>a[n].map((v,i)=>v+u*(b[n][i]-v)));
+  const gap=Math.hypot(now[0][0]-now[1][0],now[0][1]-now[1][1])-radii[pair.agents[0]]-radii[pair.agents[1]];
+  $('status').textContent=(gap<=r.margin_m+1e-9?'At / below · ':'Gap · ')+m(gap);
+  $('clock').textContent=fmt(t)+' s';
+  $('slider').value=10000*(t-start)/span;
+  ctx.clearRect(0,0,960,660);
+  ctx.fillStyle='#415267';
+  for(let x=0;x<960;x+=30)for(let y=0;y<660;y+=30)ctx.fillRect(x,y,2,2);
+  function disc([x,y],rad,fill){
+    ctx.beginPath();ctx.arc(X(x),Y(y),rad,0,Math.PI*2);
+    ctx.fillStyle=fill;ctx.fill();ctx.stroke();
+  }
+  pair.agents.forEach((n,i)=>{
+    ctx.lineWidth=3;ctx.strokeStyle=colors[i];ctx.setLineDash([8,10]);ctx.beginPath();
+    frames.forEach(([,f],j)=>ctx[j?'lineTo':'moveTo'](X(f[n][0]),Y(f[n][1])));
+    ctx.stroke();ctx.setLineDash([]);
+    frames.forEach(([,f])=>disc(f[n],7,'#192331'));
+    ctx.lineWidth=5;disc(now[i],radii[n]*scale,colors[i]+'50');
+  });
+  const bar=10**Math.floor(Math.log10(200/scale));
+  ctx.fillStyle='#ccdae9';ctx.fillRect(10,640,bar*scale,4);
+  ctx.font='24px monospace';ctx.fillText(bar.toPrecision(1).replace('e+0','')+' m',10,626);
+}
+function stop(){running=false;$('play').textContent='Play'}
+function seek(x){stop();t=x;draw()}
+function choose(){
+  pair=r.pairs[+$('pair').value];
+  let l=Infinity,h=-Infinity,d=Infinity,w=-Infinity;
+  for(const n of pair.agents)for(const [,f] of frames){
+    const [x,y]=f[n],z=radii[n];
+    l=Math.min(l,x-z);h=Math.max(h,x+z);d=Math.min(d,y-z);w=Math.max(w,y+z);
+  }
+  scale=Math.min(860/Math.max(h-l,0.1),530/Math.max(w-d,0.1));
+  X=x=>480+(x-(l+h)/2)*scale;Y=y=>300-(y-(d+w)/2)*scale;
+  $('first').textContent=pair.agents[0];$('second').textContent=pair.agents[1];
+  $('sample').textContent=m(pair.sampled_m);$('swept').textContent=m(pair.gap_m);
+  $('events').textContent=pair.episodes.length?'':'No threshold crossings.';
+  for(const e of pair.episodes){
+    const btn=document.createElement('button');
+    btn.textContent=(e.hidden?'Hidden':'Sampled')+' · '+fmt(e.start_s)+' – '+fmt(e.end_s)+' s';
+    btn.onclick=()=>seek(e.closest_s);$('events').append(btn);
+  }
+  seek(pair.closest_s);
+}
+$('pair').onchange=choose;$('worst').onclick=()=>seek(pair.closest_s);
+$('slider').oninput=()=>seek(start+span*$('slider').value/10000);
+let id;
+function tick(stamp){
+  if(!running)return;
+  t=Math.min(end,t+(stamp-last)*span/9000);last=stamp;draw();
+  if(t>=end)stop();else id=requestAnimationFrame(tick);
+}
+$('play').onclick=()=>{
+  cancelAnimationFrame(id);if(running)return stop();
+  if(t>=end)t=start;running=true;last=performance.now();$('play').textContent='Pause';
+  id=requestAnimationFrame(tick);
+};
+choose();
+</script></html>

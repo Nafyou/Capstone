@@ -1,0 +1,13 @@
+time_s,agent,x_m,y_m,radius_m
+0,robot,-2,0,0.3
+0,walker,0,-2,0.2
+0,guest,2,1.5,0.2
+2,robot,2,0,0.3
+2,walker,0,2,0.2
+2,guest,2,1.5,0.2
+3,robot,2,1.2,0.3
+3,walker,-1,2,0.2
+3,guest,2,1.5,0.2
+4,robot,1,1.2,0.3
+4,walker,-2,2,0.2
+4,guest,2,1.5,0.2

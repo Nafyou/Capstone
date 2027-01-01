@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CrowdProbe · Two crossings</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101713;color:#f4f8ed;font:16px/1.4 system-ui,sans-serif}
+main{max-width:810px;margin:auto;padding:5vh 5vw}
+small,label{font:600 12px monospace;letter-spacing:1px;color:#bff999}
+h1{font-size:clamp(30px,5vw,46px);letter-spacing:-1.6px;line-height:1.06;margin:12px 0}
+p{color:#bdc7c0;max-width:64ch}
+section{background:#17211d;border:1px solid #3c4a42;border-radius:16px;padding:12px}
+canvas{width:100%;height:auto;display:block}
+button{background:#27352d;border:1px solid #526157;color:inherit;padding:11px;border-radius:8px;cursor:pointer;font:inherit;min-width:68px}
+[aria-pressed=true],#play{background:#c0fa9b;color:#121d14}
+.row{display:flex;gap:8px;align-items:center;margin:10px 0;flex-wrap:wrap}
+input{min-width:75px;flex:1;accent-color:#bff999}
+output{font:14px monospace}#stats{justify-content:space-between;padding:4px 6px;font-variant-numeric:tabular-nums}
+</style>
+<main>
+<small>CROWDPROBE / INTERVENTION 01</small>
+<h1>How late is too late to yield?</h1>
+<p>Two people cross a robot’s path. Change only how far ahead it can see each crossing. A shorter view can turn a comfortable stop into contact.</p>
+<label>VISIBILITY</label>
+<div class="row" id="choices"></div>
+<section>
+<div class="row" id="stats"><strong id="gap"></strong><span id="travel"></span></div>
+<canvas width="1000" height="500" aria-label="Top-down simulation: green robot moves right; orange pedestrians cross vertically."></canvas>
+<div class="row">
+<button id="play">Play</button>
+<input type="range" aria-label="Replay time in tenths of a second" id="seek" min="0" value="0">
+<output id="time"></output>
+</div>
+</section>
+<p>Green is the robot. Orange dots are pedestrians; dim dots are hidden from the robot. The green bar shows how far ahead the robot sees. Scrub around 5 seconds to watch the second crossing.</p>
+<p>Minimum gap is measured edge to edge over the entire run. Negative means overlap. These are scripted examples, not measured human behavior. Motion continues after contact for diagnosis.</p>
+</main>
+<script>
+const data = /*CASES*/;
+const $ = id => document.getElementById(id);
+const ctx = document.querySelector("canvas").getContext("2d");
+const seek = $("seek"), play = $("play");
+let run, timer;
+function draw(){
+  const [t,x,a,b,v] = run.trace[Number(seek.value)];
+  $("time").textContent = t.toFixed(1)+" s";
+  const visibility = run.scene.visibility;
+  const green="#c0fa9b", orange="#ffb672", danger="#ff787c";
+  ctx.setTransform(96,0,0,-96,68,250);
+  ctx.clearRect(-1,-3,12,6);
+  ctx.fillStyle="#24322b";
+  ctx.fillRect(-1,-0.6,12,1.2);
+  for(const cx of [3,6]){
+    ctx.fillRect(cx-0.6,-3,1.2,6);
+    ctx.fillStyle="#45554b";
+    for(let y=-3;y<3;y+=0.24)ctx.fillRect(cx-0.48,y,0.96,0.06);
+    ctx.fillStyle="#24322b";
+  }
+  ctx.fillStyle=green;
+  ctx.fillRect(x,0.75,visibility,0.035);
+  ctx.fillRect(x+visibility,0.69,0.035,0.15);
+  function dot(px,py,r,c){
+    ctx.fillStyle=c;
+    ctx.beginPath(); ctx.arc(px,py,r,0,2*Math.PI); ctx.fill();
+  }
+  let hit=false;
+  for(const [cx,y] of [[3,a],[6,b]]){
+    const overlap=Math.hypot(cx-x,y)<=0.6;
+    hit ||= overlap;
+    dot(cx,y,0.28,overlap?danger:cx-x<=visibility?orange:"#8f7259");
+  }
+  dot(x,0,0.32,hit?danger:green);
+  dot(x+0.15,0,0.07,"#18221d");
+  ctx.resetTransform();
+  ctx.fillStyle=hit?danger:green;
+  ctx.font="bold 32px monospace";
+  ctx.fillText(hit?"CONTACT":v.toFixed(2)+" m/s",12,44);
+}
+function pause(){clearInterval(timer);timer=null;play.textContent="Play"}
+function select(index){
+  pause();
+  run=data[index];
+  [...$("choices").children].forEach((button,i)=>button.setAttribute("aria-pressed",String(i===index)));
+  seek.max=run.trace.length-1;
+  seek.value=42;
+  const {clearance,elapsed,stops}=run.result;
+  $("gap").textContent="Min gap "+clearance.toFixed(3)+" m";
+  $("gap").style.color=clearance<=0?"#ff787c":"#c0fa9b";
+  $("travel").textContent=elapsed.toFixed(1)+" s · "+stops+" stop";
+  draw();
+}
+data.forEach((entry,i)=>{
+  const button=document.createElement("button");
+  button.textContent=entry.scene.visibility.toFixed(2)+" m";
+  button.onclick=()=>select(i);
+  $("choices").append(button);
+});
+seek.oninput=()=>{pause();draw()};
+play.onclick=()=>{
+  if(timer){pause();return}
+  if(+seek.value>=+seek.max)seek.value=0;
+  play.textContent="Pause";
+  timer=setInterval(()=>{
+    seek.value=+seek.value+1;
+    draw();
+    if(+seek.value>=+seek.max)pause();
+  },100);
+};
+select(0);
+</script>
+</html>
