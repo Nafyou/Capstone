@@ -1,0 +1,81 @@
+{
+  "at_join": {
+    "schedules": 30,
+    "leaks": 18,
+    "missed": 0,
+    "unconfirmed": 0,
+    "failures": [
+      "RVABD",
+      "RVADB",
+      "RVBAD",
+      "RVBDA",
+      "RVDAB",
+      "RVDBA",
+      "RBVAD",
+      "RBVDA",
+      "RBDVA",
+      "RDVAB",
+      "RDVBA",
+      "RDBVA",
+      "VRABD",
+      "VRADB",
+      "VRBAD",
+      "VRBDA",
+      "VRDAB",
+      "VRDBA"
+    ]
+  },
+  "at_fanout": {
+    "schedules": 30,
+    "leaks": 12,
+    "missed": 0,
+    "unconfirmed": 0,
+    "failures": [
+      "RVABD",
+      "RVADB",
+      "RVBAD",
+      "RVBDA",
+      "RVDAB",
+      "RVDBA",
+      "RBVAD",
+      "RBVDA",
+      "RBDVA",
+      "RDVAB",
+      "RDVBA",
+      "RDBVA"
+    ]
+  },
+  "cancel_group": {
+    "schedules": 30,
+    "leaks": 0,
+    "missed": 18,
+    "unconfirmed": 0,
+    "failures": [
+      "RVABD",
+      "RVADB",
+      "RVBAD",
+      "RVBDA",
+      "RVDAB",
+      "RVDBA",
+      "RAVBD",
+      "RAVDB",
+      "RADVB",
+      "RDVAB",
+      "RDVBA",
+      "RDAVB",
+      "VRABD",
+      "VRADB",
+      "VRBAD",
+      "VRBDA",
+      "VRDAB",
+      "VRDBA"
+    ]
+  },
+  "interlock": {
+    "schedules": 30,
+    "leaks": 0,
+    "missed": 0,
+    "unconfirmed": 0,
+    "failures": []
+  }
+}

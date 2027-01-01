@@ -1,0 +1,92 @@
+{
+  "scenario": "balanced deterministic fault classes; independent SQLite stores",
+  "rows": {
+    "blind_retry": {
+      "worker_exit": -9,
+      "before_late_receipts": {
+        "logical_actions": 1200,
+        "confirmed": 1200,
+        "false_success_claims": 0,
+        "claimed_complete_with_multiple_effects": 720,
+        "duplicate_effects": 720,
+        "duplicate_actions": 720,
+        "missing_effects": 0,
+        "unresolved": 0,
+        "unseen_commits": 0,
+        "attempts": 2280,
+        "distinct_receipts": 1200
+      },
+      "after_late_receipts": {
+        "logical_actions": 1200,
+        "confirmed": 1200,
+        "false_success_claims": 0,
+        "claimed_complete_with_multiple_effects": 720,
+        "duplicate_effects": 720,
+        "duplicate_actions": 720,
+        "missing_effects": 0,
+        "unresolved": 0,
+        "unseen_commits": 0,
+        "attempts": 2280,
+        "distinct_receipts": 1560
+      }
+    },
+    "idempotent_retry": {
+      "worker_exit": -9,
+      "before_late_receipts": {
+        "logical_actions": 1200,
+        "confirmed": 1200,
+        "false_success_claims": 0,
+        "claimed_complete_with_multiple_effects": 480,
+        "duplicate_effects": 480,
+        "duplicate_actions": 480,
+        "missing_effects": 0,
+        "unresolved": 0,
+        "unseen_commits": 0,
+        "attempts": 2280,
+        "distinct_receipts": 1200
+      },
+      "after_late_receipts": {
+        "logical_actions": 1200,
+        "confirmed": 1200,
+        "false_success_claims": 0,
+        "claimed_complete_with_multiple_effects": 480,
+        "duplicate_effects": 480,
+        "duplicate_actions": 480,
+        "missing_effects": 0,
+        "unresolved": 0,
+        "unseen_commits": 0,
+        "attempts": 2280,
+        "distinct_receipts": 1440
+      }
+    },
+    "evidence_gated": {
+      "worker_exit": -9,
+      "before_late_receipts": {
+        "logical_actions": 1200,
+        "confirmed": 840,
+        "false_success_claims": 0,
+        "claimed_complete_with_multiple_effects": 0,
+        "duplicate_effects": 0,
+        "duplicate_actions": 0,
+        "missing_effects": 120,
+        "unresolved": 360,
+        "unseen_commits": 240,
+        "attempts": 1680,
+        "distinct_receipts": 840
+      },
+      "after_late_receipts": {
+        "logical_actions": 1200,
+        "confirmed": 960,
+        "false_success_claims": 0,
+        "claimed_complete_with_multiple_effects": 0,
+        "duplicate_effects": 0,
+        "duplicate_actions": 0,
+        "missing_effects": 120,
+        "unresolved": 240,
+        "unseen_commits": 120,
+        "attempts": 1680,
+        "distinct_receipts": 960
+      }
+    }
+  }
+}

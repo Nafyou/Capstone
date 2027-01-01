@@ -1,0 +1,40 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Fictional Preview API",
+    "version": "1.0"
+  },
+  "paths": {
+    "/preview": {
+      "get": {
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0,
+              "example": 0,
+              "description": "0 means return no items."
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Preview results",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

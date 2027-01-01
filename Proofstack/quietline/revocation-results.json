@@ -1,0 +1,27 @@
+{
+  "fixture": "all 128 requests start before revocation; release barrier after revocation",
+  "results": [
+    {
+      "mode": "start-only",
+      "revoked": 64,
+      "retained": 64,
+      "upstream": 2,
+      "joined": 126,
+      "wronglyReleased": 64,
+      "revokedDenied": 0,
+      "retainedAccepted": 64,
+      "freshDenied": true
+    },
+    {
+      "mode": "delivery-guard",
+      "revoked": 64,
+      "retained": 64,
+      "upstream": 2,
+      "joined": 126,
+      "wronglyReleased": 0,
+      "revokedDenied": 64,
+      "retainedAccepted": 64,
+      "freshDenied": true
+    }
+  ]
+}

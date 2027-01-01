@@ -1,0 +1,24 @@
+01 / OLD AND NEW EXAMPLES VALID? true true
+same numeric input: {"limit":0}
+fixture old response: []
+fixture new response: ["A","B","C","D","E"]
+02 / DOC REVIEW: {
+  "parameter": "limit",
+  "old": "0 means return no items.",
+  "latest": "0 means return all items.",
+  "example": 0,
+  "shape": "PASS",
+  "semantics": "REVIEW changed description; confirm with contract owner",
+  "evidence": [
+    {
+      "limit": 0,
+      "expected": 0,
+      "actual": 5
+    }
+  ]
+}
+03 / TOOL PROPOSAL limit=0, cap=2
+zero-empty ALLOW
+zero-unlimited BLOCK unintended unlimited
+undefined HOLD policy unknown
+explicit bounded request ALLOW

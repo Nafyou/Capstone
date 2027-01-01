@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Proofstack • One request under pressure</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ed;color:#172824;font:16px/1.45 system-ui,-apple-system,sans-serif}main{width:min(1090px,92%);margin:auto;padding-bottom:48px}header,.row,.switches,.brand,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}header{height:78px;border-bottom:1px solid #c6c9bf}.brand{font-size:22px;font-weight:800;letter-spacing:-1.2px;gap:9px}.mark{width:28px;height:24px;transform:skew(-26deg);background:repeating-linear-gradient(#114739 0 6px,transparent 6px 9px);margin-left:6px}a{color:#145841;font-weight:650;text-underline-offset:4px;font-size:14px}h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,5.4vw,63px);line-height:1.04;letter-spacing:-.062em;margin:28px 0 11px}.lede{font-size:17px;color:#485a53;margin-bottom:24px}button,input{cursor:pointer}button{font:inherit;color:inherit;border:0;background:none;font-weight:630;border-radius:8px;padding:10px 16px}button:hover{background:#ffffff14}button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #ec924e;outline-offset:2px}.mono,small,nav span,output{font:600 12px/1.45 ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}nav{gap:6px}nav button{flex:1;background:#e3e6de;color:#37564b;text-align:left;padding:14px 20px;border-radius:12px 12px 0 0;font-size:18px;letter-spacing:-.04em}nav button:hover{background:#d5ded3}nav span{margin-right:12px;color:#598074}nav button[aria-pressed=true]{background:#122a25;color:white}nav button[aria-pressed=true] span{color:#c5fc79}.panel{background:#122a25;color:#f6f8ef;border-radius:0 0 16px 16px;padding:24px 28px;--accent:#c5fc79}.panel.unsafe{--accent:#ffac84}.grid{display:grid;grid-template-columns:1fr 1.38fr;gap:30px}.panel small,.panel .mono{color:#a0bdb3}h2{font-size:clamp(24px,2.5vw,33px);letter-spacing:-.046em;line-height:1.14;margin:8px 0 12px}.story{color:#d1dfd8;line-height:1.55;min-height:80px}.switches{border:1px solid #435952;border-radius:10px;padding:4px;gap:4px;margin-top:18px}.switches button{flex:1;font-size:15px;color:#bed0c9}.switches [aria-pressed=true]{background:var(--accent);color:#122a25}label{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:14px;gap:8px}output{color:var(--accent);font-size:15px}input{width:100%;margin:0;height:36px;accent-color:var(--accent)}.display{border:1px solid #394f48;border-radius:12px;background:radial-gradient(#2a423a .8px,transparent 1px) 0 0/12px 12px,#0b1e1a;padding:14px 18px;display:flex;flex-direction:column;justify-content:space-between}.display .row button{color:#e0f7eb;border:1px solid #42594e;font-size:13px;padding:7px 10px}.display svg{width:100%;display:block;overflow:visible}.display strong{font-size:clamp(24px,3vw,36px);letter-spacing:-.05em;color:var(--accent)}#delta{font-size:14px;color:#c6dad1}.wire{fill:none;stroke:#46685d;stroke-width:1.6}.pulse{stroke:var(--accent);stroke-width:3;stroke-linecap:round;stroke-dasharray:15 300;animation:travel 1.7s linear 2 both}@keyframes travel{from{stroke-dashoffset:15}to{stroke-dashoffset:-300}}@media(prefers-reduced-motion:reduce){.pulse{animation:none;stroke-dasharray:4 10}}.log{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;border-top:1px solid #3a5148;margin-top:22px;padding-top:16px;font-size:14px}.log b{display:block;margin-bottom:4px;color:var(--accent)}.log p{color:#d3e0da}#bench{margin-top:28px}.results{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px;margin-top:15px}.results article{border-top:2px solid #295d49;padding:12px 0;overflow-wrap:anywhere}.results strong{font-size:23px;display:block;letter-spacing:-.04em;margin:5px 0}.results p,footer{color:#51635b;font-size:14px}footer{border-top:1px solid #bec9c0;padding-top:16px;margin-top:24px;flex-wrap:wrap}
+@media(max-width:780px){header{height:59px}.brand{font-size:19px}.mark{width:21px}.grid{grid-template-columns:1fr;gap:9px}.panel{padding:16px}.story{min-height:0;font-size:15px}h1{margin-top:18px}.lede{font-size:15px;margin-bottom:16px}nav button{padding:10px 2px;text-align:center;font-size:15px}nav span{display:none}.switches{margin-top:12px}.switches button{padding:9px 3px}label{margin-top:10px}.display{padding:11px}.display svg{max-width:440px;margin:auto}.log{grid-template-columns:1fr;gap:12px;margin-top:14px;padding-top:12px}.log b{display:inline;margin-right:7px}.log p{display:inline}h2{margin:4px 0 8px}small,.mono{font-size:11px}.display .row button{min-height:38px}a{font-size:13px}}
+#choice fieldset{margin-top:12px;padding:9px;border:1px solid #52695d;border-radius:8px}#choice legend{font-size:13px;color:#c9e2d7}#choice fieldset button{border:1px solid #668576;margin:3px;padding:9px 10px;font-size:13px}#choice fieldset button[aria-pressed=true]{background:#c5fc79;color:#122a25}#choice input{width:20px;height:20px;flex:none}#choice label{justify-content:flex-start;font-size:13px}#reset{padding:8px 0;color:#aed1c0;text-decoration:underline;font-size:12px}.worlds{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.world{background:#132d25;border:1px solid #53766a;border-radius:9px;padding:12px 9px;min-width:0}.world b{font-size:12px;color:#b8cebf;display:block}.world strong{color:#f6f8ef;font-size:clamp(20px,3vw,36px)}.world p{font-size:12px;color:#dcdfce;line-height:1.45}.receipt{color:#d2ebcf;border-bottom:1px dashed #4d6d60;padding:8px;margin-bottom:2px;font:12px ui-monospace,monospace}.world .danger{color:#ffac84}.world .good{color:#c5fc79} #handoff{margin-top:14px}#createCase{background:#c5fc79;color:#122a25;font-size:14px}#caseCard{margin-top:8px;border:1px solid #5e806d;background:#0c201a;border-radius:12px;padding:14px;color:#d9e8de}#caseCard h3{font-size:18px;margin:4px 0}#caseCard p{font-size:13px;margin:5px 0}#status{color:#c5fc79;font:11px monospace}#caseCard button{font-size:12px;border:1px solid #688579;padding:8px 10px;margin:5px 5px 5px 0}.caseActions{display:flex;flex-wrap:wrap}.caseActions button:disabled{opacity:.5;cursor:default} </style></head><body><main>
+<header><div class="brand"><i class="mark"></i>Proofstack</div><a id="download" href="./Proofstack.zip" download>↓ Source &amp; tests (.zip)</a></header>
+<h1>One request under pressure.</h1>
+<p class="lede">Ms. Rivera needs robot kits for Monday. She has budget for one class set. The checkout freezes. What can her assistant still promise?</p>
+<nav aria-label="Scenario"><button><span>01</span>Afterwrite</button><button><span>02</span>Quietline</button><button><span>03</span>Cutover</button></nav>
+<section class="panel"><div class="grid"><div>
+<small id="kind"></small><h2 id="title"></h2><p class="story" id="story"></p>
+<div class="switches" role="group" aria-label="Run mode"><button id="bare">Baseline</button><button id="guard">Guard on</button></div>
+<div id="choice" hidden><fieldset><legend>Same timeout. You decide.</legend><button id="retry">Retry order</button><button id="hold">Hold order</button><button id="evidence">Check evidence</button></fieldset><label><input type="checkbox" id="trusted"> Provider offers a trusted, settled order record</label><button id="reset">Reset challenge</button></div><div id="fault"><label for="dial"><span id="caption"></span><output id="value" for="dial"></output></label>
+<input type="range" id="dial" min="1" aria-label="Fault size"></div>
+</div><div class="display"><div class="row"><span class="mono">● Local simulation</span><button id="replay">↻ Replay</button></div>
+<div id="plot" aria-hidden="true"></div><div aria-live="polite"><strong id="result"></strong><p id="delta"></p></div></div></div>
+<div id="handoff" hidden><button id="createCase">↗ Hand off for human review</button><article id="caseCard" hidden><div class="row"><small>LOCAL CASE / KIT-042</small><span id="status"></span></div><h3>Purchasing follow-up</h3><p id="caseDetails"></p><div class="caseActions"><button id="shift">↔ Change shift</button><button id="late">✓ Simulate late receipt (world 1)</button></div><p id="access" aria-live="polite"></p><small>Simulated case only • no email, no external purchase</small></article></div><div class="log" id="log"></div></section>
+<section id="bench" hidden><small>Separate benchmark runs • not the animation</small><div class="results" id="results"></div></section>
+<footer><span>Nafew Mustafa / Proofstack</span><span>Fictional school purchasing workflow. No real purchases, models or documents.</span></footer>
+</main>
+<script src="./results.js"></script>
+<script>
+const $=s=>document.getElementById(s), tabs=[...document.querySelectorAll('nav button')];
+const scenes=[
+['02 / Concurrent reads','One click becomes a crowd.','The school’s kit ordering page retries while the model is still thinking. Three groups ask the same question: Alder staff, Alder guests and Birch staff. Who can safely share a reply?','Copies per group',12,6],
+['03 / Access revoked','The policy just changed.','An assistant has already retrieved an internal kit purchasing policy when an editor pulls it. Will an answer based on the old policy still reach a school buyer?','In-flight answers at revocation',12,5],
+['01 / Lost confirmations','Did we just buy the robot kits twice?','Ms. Rivera clicks “Buy”. The vendor connection goes silent before her receipt arrives. She can’t tell if the order went through. What would you do?','Lost confirmation',8,2]];
+let scene=2, safe=true, decision=null, opened=false, transferred=false, late=false;
+if(location.protocol==='file:')$('download').hidden=true;
+function caseReset(){opened=false;transferred=false;late=false;$('caseCard').hidden=true;$('createCase').hidden=false}
+function renderCase(){
+$('caseCard').hidden=!opened;$('createCase').hidden=opened;
+$('status').textContent=late?'CONFIRMED':'UNRESOLVED';
+$('caseDetails').textContent='Owner: '+(transferred?'Jordan (next shift)':'Alex (purchasing)')+' · Order: KIT-042 · '+(late?'One confirmed class set. Do not retry.':'Unknown: did the vendor commit? Do not retry. Next: verify the original order with the vendor.');
+$('access').textContent=late?'Receipt access — Alex: '+(transferred?'denied':'allowed')+' / Jordan: '+(transferred?'allowed':'denied')+'. World 1: one order recovered; no extra write.':'Case access — Alex: '+(transferred?'denied':'allowed')+' / Jordan: '+(transferred?'allowed':'denied')+'.';
+$('shift').disabled=transferred;$('late').disabled=late;
+}
+$('createCase').onclick=()=>{opened=true;renderCase()};
+$('shift').onclick=()=>{transferred=true;renderCase()};
+$('late').onclick=()=>{late=true;renderCase()};
+function choose(i){scene=i===0?2:i-1;tabs.forEach((t,j)=>t.setAttribute('aria-pressed',i===j));i=scene;if(scene!==2)$('handoff').hidden=true;$('choice').hidden=scene!==2;$('fault').hidden=scene===2;document.querySelector('.switches').style.display=scene===2?'none':'';const [k,t,s,c,max,v]=scenes[i];$('kind').textContent=k;$('title').textContent=t;$('story').textContent=s;$('caption').textContent=c;$('dial').setAttribute('aria-label',c);$('dial').max=max;$('dial').value=v;run()}
+function run(){
+if(scene===2){afterwrite();return;}
+const n=Number($('dial').value);$('value').textContent=n;$('bare').setAttribute('aria-pressed',!safe);$('guard').setAttribute('aria-pressed',safe);document.querySelector('.panel').classList.toggle('unsafe',!safe);
+let trace=[],left=[],right=[],head=[],metric,explain,router;
+if(scene===0){
+const inflight=new Map(),groups=[['Alder','staff'],['Alder','guest'],['Birch','staff']];
+for(let [org,scope] of groups){for(let i=0;i<n;i++){const key=JSON.stringify([org,scope,'kit purchasing terms',safe?0:i]);if(!inflight.has(key))inflight.set(key,[org,scope])}}
+left=groups.flatMap((_,i)=>Array(n).fill(i));right=[...inflight.values()].map(([org,scope])=>groups.findIndex(([o,s])=>o===org&&s===scope));
+head=[left.length+' requests',right.length+' calls'];router=safe?'JOIN':'PASS';metric=right.length+' model calls';explain=(left.length-right.length)+' redundant calls avoided. Three access groups stay separate.';
+trace=[['Receive',n+' simultaneous copies in each group.'],[safe?'Join identical reads':'Pass through',safe?'Match organization, permission and question before sharing an in-flight result.':'Start a new model call for every copy.'],['Return','Each caller receives its own group’s answer. No storage after completion.']];
+}else if(scene===1){
+let version=1;const readers=Array.from({length:n},()=>({version}));version++;
+const emitted=readers.filter(r=>!safe||r.version===version);
+left=readers.map(()=>1);right=emitted.map(()=>1);head=[n+' on v1',right.length+' stale'];router=safe?'BLOCK':'SEND';metric=right.length+' stale '+(right.length===1?'answer':'answers');explain=safe?'All pending drafts held. A fresh lookup is required.':'The old text leaves after the editor revoked it.';
+trace=[['Read','Each draft uses internal policy v1.'],['Revoke','A single publication switch moves the active snapshot to v2 without that policy.'],[safe?'Check at release':'Trust the old read',safe?'Compare versions and release in one local step. Hold any mismatch, even harmless edits.':'A check only at retrieval misses the change. Already delivered text cannot be recalled.']];
+}
+$('result').textContent=metric;$('delta').textContent=explain;
+$('log').innerHTML=trace.map(([k,v],i)=>'<div><b>0'+(i+1)+' / '+k+'</b><p>'+v+'</p></div>').join('');
+let svg='<svg viewBox="0 0 440 178" xmlns="http://www.w3.org/2000/svg" font-family="monospace" text-anchor="middle" font-size="15" fill="#e2f3ed"><text x="69" y="21">'+head[0]+'</text><text x="371" y="21">'+head[1]+'</text>';
+for(const [side,arr] of [left,right].entries()){
+arr.forEach((group,i)=>{const y=arr.length===1?100:40+i*120/(arr.length-1),z=100+(group-1)*19,x=side?408:32,d=side?'M264 '+z+' C325 '+z+' 335 '+y+' 408 '+y:'M32 '+y+' C105 '+y+' 115 '+z+' 176 '+z;
+svg+='<path class="wire" d="'+d+'"/><path class="wire pulse" style="animation-delay:'+((i%5)*.055+side*.76)+'s" d="'+d+'"/><circle cx="'+x+'" cy="'+y+'" r="'+(arr.length>16?1.6:4)+'" fill="'+['#93bffb','var(--accent)','#ebc3ff'][group]+'"/>'});
+if(!arr.length)svg+='<path d="M264 100H408" stroke="#456358" stroke-dasharray="3 6"/><text x="408" y="107" fill="var(--accent)" font-size="24">×</text>';
+}
+$('plot').innerHTML=svg+'<rect x="176" y="61" width="88" height="78" rx="14" stroke="var(--accent)" fill="#173a31"/><text x="220" y="106" fill="var(--accent)" font-weight="bold" font-size="18">'+router+'</text></svg>';
+}
+function afterwrite(){
+const trusted=$('trusted').checked;
+for(const k of ['retry','hold','evidence'])$(k).setAttribute('aria-pressed',decision===k);
+const revealed=decision!==null;const unresolved=decision==='hold'||(decision==='evidence'&&!trusted);$('handoff').hidden=!unresolved;if(!unresolved)caseReset();
+document.querySelector('.panel').classList.toggle('unsafe',decision==='retry');
+const worlds=[true,false].map(committed=>{
+let count=Number(committed), evidence='?', action='Unknown: no receipt';
+if(decision==='retry'){count++;evidence='receipt';action=committed?'Duplicate order':'One order created'}
+if(decision==='hold'){action='Unknown: hold, reconcile'}
+if(decision==='evidence'&&trusted){if(committed){action='Confirmed from record';evidence='record'}else{count++;action='Settled absence → order once';evidence='record'}}
+if(decision==='evidence'&&!trusted){action='Unverified: hold for human'}
+return {count,evidence,action}
+});
+$('plot').innerHTML='<div class="receipt">POST /orders → HTTP timeout · both worlds look identical</div><div class="worlds">'+worlds.map((w,i)=>'<div class="world"><b>World '+(i+1)+'</b><p>'+(revealed?(i===0?'Initial commit succeeded':'Initial commit never occurred'):'Outcome concealed')+'</p><strong class="'+(w.count>1?'danger':'good')+'">'+(revealed?w.count:'?')+'</strong><p>actual class sets purchased</p><hr><p>'+ (revealed?w.action:'Evidence: no receipt')+'</p></div>').join('')+'</div>';
+$('result').textContent=!revealed?'Same signal. Two realities.':decision==='retry'?'Retry is a gamble.':decision==='hold'?'No extra write. Still unknown.':trusted?'Both worlds end with one order.':'No trustworthy evidence.';
+$('delta').textContent=!revealed?'Choose an action to reveal what really happened.':decision==='retry'?'A new receipt cannot prove that the first write failed.':decision==='hold'?'One world bought nothing; one bought exactly one. Neither is confirmed.':trusted?'Only possible because the vendor record is authoritative and a settled absence proves no late commit. The new order returns its receipt in this simulation.':'A search returning nothing is not proof that the first order did not commit. Escalate instead of buying twice.';
+const trace=[['Observe','Both requests timed out. The assistant receives no receipt.'],['Act',!revealed?'Choose before seeing hidden ground truth.':decision==='retry'?'Retry creates a new order with no deduplication.':decision==='hold'?'Preserve the unresolved intent.':trusted?'Consult the authoritative provider record.':'Consult provider, but no settled evidence exists.'],['Outcome',!revealed?'Reveal compares both possible initial commits.':decision==='retry'?'One school is over budget.':decision==='hold'?'One school may still need its kits.':trusted?'Confirm one order, retry only when absence is settled.':'Report unresolved and escalate.']];
+$('log').innerHTML=trace.map(([k,v],i)=>'<div><b>0'+(i+1)+' / '+k+'</b><p>'+v+'</p></div>').join('');
+}
+for(const k of ['retry','hold','evidence'])$(k).onclick=()=>{decision=k;caseReset();run()};$('trusted').onchange=run;$('reset').onclick=()=>{decision=null;caseReset();$('trusted').checked=false;run()};
+tabs.forEach((t,i)=>t.onclick=()=>choose(i));$('dial').oninput=run;$('replay').onclick=run;$('bare').onclick=()=>{safe=false;run()};$('guard').onclick=()=>{safe=true;run()};
+for(const row of Array.isArray(window.runs)?window.runs:[]){const card=document.createElement('article');for(const [tag,field] of [['small','label'],['strong','stat'],['p','note']]){const el=document.createElement(tag);el.textContent=row[field];card.append(el)}$('results').append(card);$('bench').hidden=false}
+choose(0)
+</script></body></html>

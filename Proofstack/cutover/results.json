@@ -1,0 +1,104 @@
+{
+  "note": "Synthetic local Python threads. Staged updates, injected aborts, not power-loss durability. Barrier deliberately exercises reads during refresh; throughput and latency are not comparable service benchmarks.",
+  "results": [
+    {
+      "mode": "inplace",
+      "metrics": {
+        "queries": 12288,
+        "candidates_scored": 3932160,
+        "cross_scope_hits": 0,
+        "revoked_hits": 6480,
+        "mixed_version_queries": 12288,
+        "latest_only_queries": 0,
+        "old_only_queries": 0,
+        "successful_update_queries": 8192,
+        "successful_update_old_only": 0,
+        "post_queries": 408,
+        "post_mixed_versions": 136,
+        "post_revoked_hits": 8,
+        "post_version_errors": 136
+      },
+      "during_latency": {
+        "p50_ms": 0.0924745,
+        "p95_ms": 0.651409,
+        "p99_ms": 8.882715,
+        "max_ms": 51.594428
+      },
+      "post_latency": {
+        "p50_ms": 0.0957945,
+        "p95_ms": 0.508137,
+        "p99_ms": 1.876953,
+        "max_ms": 2.910333
+      },
+      "rounds": 24,
+      "aborted_updates": 8,
+      "initial_docs": 10240
+    },
+    {
+      "mode": "locked",
+      "metrics": {
+        "queries": 12288,
+        "candidates_scored": 3919872,
+        "cross_scope_hits": 0,
+        "revoked_hits": 0,
+        "mixed_version_queries": 0,
+        "latest_only_queries": 8192,
+        "old_only_queries": 4096,
+        "successful_update_queries": 8192,
+        "successful_update_old_only": 0,
+        "post_queries": 408,
+        "post_mixed_versions": 0,
+        "post_revoked_hits": 0,
+        "post_version_errors": 0
+      },
+      "during_latency": {
+        "p50_ms": 0.136271,
+        "p95_ms": 3.88757,
+        "p99_ms": 22.463979,
+        "max_ms": 106.399797
+      },
+      "post_latency": {
+        "p50_ms": 0.0986035,
+        "p95_ms": 0.494046,
+        "p99_ms": 1.716361,
+        "max_ms": 4.681558
+      },
+      "rounds": 24,
+      "aborted_updates": 8,
+      "initial_docs": 10240
+    },
+    {
+      "mode": "snapshot",
+      "metrics": {
+        "queries": 12288,
+        "candidates_scored": 3919872,
+        "cross_scope_hits": 0,
+        "revoked_hits": 0,
+        "mixed_version_queries": 0,
+        "latest_only_queries": 0,
+        "old_only_queries": 12288,
+        "successful_update_queries": 8192,
+        "successful_update_old_only": 8192,
+        "post_queries": 408,
+        "post_mixed_versions": 0,
+        "post_revoked_hits": 0,
+        "post_version_errors": 0
+      },
+      "during_latency": {
+        "p50_ms": 0.095474,
+        "p95_ms": 0.655229,
+        "p99_ms": 11.71437,
+        "max_ms": 49.935766
+      },
+      "post_latency": {
+        "p50_ms": 0.103912,
+        "p95_ms": 0.572925,
+        "p99_ms": 1.942533,
+        "max_ms": 3.284158
+      },
+      "rounds": 24,
+      "aborted_updates": 8,
+      "initial_docs": 10240
+    }
+  ]
+}
