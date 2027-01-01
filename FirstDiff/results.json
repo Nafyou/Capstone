@@ -1,0 +1,386 @@
+{
+  "fixture": {
+    "state": {
+      "j0.pos": 20,
+      "j0.vel": 2,
+      "j1.pos": 40,
+      "j1.vel": 3
+    },
+    "units": {
+      "j0.pos": "deg",
+      "j0.vel": "deg/s",
+      "j1.pos": "deg",
+      "j1.vel": "deg/s"
+    },
+    "order": [
+      "j0.pos",
+      "j0.vel",
+      "j1.pos",
+      "j1.vel"
+    ],
+    "target": {
+      "j0.pos": 22,
+      "j1.pos": 43
+    }
+  },
+  "wrong_decoder": {
+    "status": "mismatch",
+    "endpoint_match": false,
+    "first_difference": "decode state",
+    "stages": [
+      {
+        "stage": "encode state",
+        "expected": [
+          20,
+          40
+        ],
+        "observed": [
+          20,
+          40
+        ],
+        "expected_names": [
+          "j0.pos",
+          "j1.pos"
+        ],
+        "observed_names": [
+          "j0.pos",
+          "j1.pos"
+        ],
+        "expected_units": [
+          "deg",
+          "deg"
+        ],
+        "observed_units": [
+          "deg",
+          "deg"
+        ],
+        "match": true
+      },
+      {
+        "stage": "encode delta",
+        "expected": [
+          2,
+          3
+        ],
+        "observed": [
+          2,
+          3
+        ],
+        "match": true
+      },
+      {
+        "stage": "decode state",
+        "expected": [
+          20,
+          40
+        ],
+        "observed": [
+          20,
+          2
+        ],
+        "expected_names": [
+          "j0.pos",
+          "j1.pos"
+        ],
+        "observed_names": [
+          "j0.pos",
+          "j0.vel"
+        ],
+        "expected_units": [
+          "deg",
+          "deg"
+        ],
+        "observed_units": [
+          "deg",
+          "deg/s"
+        ],
+        "match": false
+      },
+      {
+        "stage": "decoded target",
+        "expected": [
+          22,
+          43
+        ],
+        "observed": [
+          22,
+          5
+        ],
+        "match": false
+      }
+    ]
+  },
+  "paired_wrong": {
+    "status": "mismatch",
+    "endpoint_match": true,
+    "first_difference": "encode state",
+    "stages": [
+      {
+        "stage": "encode state",
+        "expected": [
+          20,
+          40
+        ],
+        "observed": [
+          20,
+          2
+        ],
+        "expected_names": [
+          "j0.pos",
+          "j1.pos"
+        ],
+        "observed_names": [
+          "j0.pos",
+          "j0.vel"
+        ],
+        "expected_units": [
+          "deg",
+          "deg"
+        ],
+        "observed_units": [
+          "deg",
+          "deg/s"
+        ],
+        "match": false
+      },
+      {
+        "stage": "encode delta",
+        "expected": [
+          2,
+          3
+        ],
+        "observed": [
+          2,
+          41
+        ],
+        "match": false
+      },
+      {
+        "stage": "decode state",
+        "expected": [
+          20,
+          40
+        ],
+        "observed": [
+          20,
+          2
+        ],
+        "expected_names": [
+          "j0.pos",
+          "j1.pos"
+        ],
+        "observed_names": [
+          "j0.pos",
+          "j0.vel"
+        ],
+        "expected_units": [
+          "deg",
+          "deg"
+        ],
+        "observed_units": [
+          "deg",
+          "deg/s"
+        ],
+        "match": false
+      },
+      {
+        "stage": "decoded target",
+        "expected": [
+          22,
+          43
+        ],
+        "observed": [
+          22,
+          43
+        ],
+        "match": true
+      }
+    ]
+  },
+  "correct_control": {
+    "status": "pass",
+    "endpoint_match": true,
+    "first_difference": null,
+    "stages": [
+      {
+        "stage": "encode state",
+        "expected": [
+          20,
+          40
+        ],
+        "observed": [
+          20,
+          40
+        ],
+        "expected_names": [
+          "j0.pos",
+          "j1.pos"
+        ],
+        "observed_names": [
+          "j0.pos",
+          "j1.pos"
+        ],
+        "expected_units": [
+          "deg",
+          "deg"
+        ],
+        "observed_units": [
+          "deg",
+          "deg"
+        ],
+        "match": true
+      },
+      {
+        "stage": "encode delta",
+        "expected": [
+          2,
+          3
+        ],
+        "observed": [
+          2,
+          3
+        ],
+        "match": true
+      },
+      {
+        "stage": "decode state",
+        "expected": [
+          20,
+          40
+        ],
+        "observed": [
+          20,
+          40
+        ],
+        "expected_names": [
+          "j0.pos",
+          "j1.pos"
+        ],
+        "observed_names": [
+          "j0.pos",
+          "j1.pos"
+        ],
+        "expected_units": [
+          "deg",
+          "deg"
+        ],
+        "observed_units": [
+          "deg",
+          "deg"
+        ],
+        "match": true
+      },
+      {
+        "stage": "decoded target",
+        "expected": [
+          22,
+          43
+        ],
+        "observed": [
+          22,
+          43
+        ],
+        "match": true
+      }
+    ]
+  },
+  "missing_semantics": {
+    "status": "unknown",
+    "reason": "Explicit compatible names, ordering, finite values and known units required"
+  },
+  "coincident_values": {
+    "status": "mismatch",
+    "endpoint_match": true,
+    "first_difference": "decode state",
+    "stages": [
+      {
+        "stage": "encode state",
+        "expected": [
+          20,
+          40
+        ],
+        "observed": [
+          20,
+          40
+        ],
+        "expected_names": [
+          "j0.pos",
+          "j1.pos"
+        ],
+        "observed_names": [
+          "j0.pos",
+          "j1.pos"
+        ],
+        "expected_units": [
+          "deg",
+          "deg"
+        ],
+        "observed_units": [
+          "deg",
+          "deg"
+        ],
+        "match": true
+      },
+      {
+        "stage": "encode delta",
+        "expected": [
+          2,
+          3
+        ],
+        "observed": [
+          2,
+          3
+        ],
+        "match": true
+      },
+      {
+        "stage": "decode state",
+        "expected": [
+          20,
+          40
+        ],
+        "observed": [
+          20,
+          40
+        ],
+        "expected_names": [
+          "j0.pos",
+          "j1.pos"
+        ],
+        "observed_names": [
+          "j0.pos",
+          "j0.vel"
+        ],
+        "expected_units": [
+          "deg",
+          "deg"
+        ],
+        "observed_units": [
+          "deg",
+          "deg/s"
+        ],
+        "match": false
+      },
+      {
+        "stage": "decoded target",
+        "expected": [
+          22,
+          43
+        ],
+        "observed": [
+          22,
+          43
+        ],
+        "match": true
+      }
+    ]
+  },
+  "schema_permutation_stress": {
+    "permutations": 24,
+    "correct_mapping_passes": 24,
+    "legacy_paired_endpoint_matches": 24,
+    "legacy_paired_semantic_mismatches": 22,
+    "legacy_paired_semantically_correct": 2
+  },
+  "scope": "synthetic additive mapping only; no inference of robot semantics or hardware safety"
+}
