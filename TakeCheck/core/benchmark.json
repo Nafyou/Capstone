@@ -1,0 +1,74 @@
+[
+  {
+    "budget": 3,
+    "strategy": "score",
+    "trials": 1,
+    "events_found": 2.0,
+    "rare_good_reviewed": 0.0,
+    "duplicate_windows": 1.0,
+    "windows": 3.0
+  },
+  {
+    "budget": 3,
+    "strategy": "score_nonoverlap",
+    "trials": 1,
+    "events_found": 2.0,
+    "rare_good_reviewed": 1.0,
+    "duplicate_windows": 0.0,
+    "windows": 3.0
+  },
+  {
+    "budget": 3,
+    "strategy": "random",
+    "trials": 100,
+    "events_found": 0.44,
+    "rare_good_reviewed": 0.1,
+    "duplicate_windows": 0.09,
+    "windows": 3.0
+  },
+  {
+    "budget": 3,
+    "strategy": "diverse",
+    "trials": 100,
+    "events_found": 2.0,
+    "rare_good_reviewed": 0.0,
+    "duplicate_windows": 0.0,
+    "windows": 3.0
+  },
+  {
+    "budget": 6,
+    "strategy": "score",
+    "trials": 1,
+    "events_found": 3.0,
+    "rare_good_reviewed": 1.0,
+    "duplicate_windows": 2.0,
+    "windows": 6.0
+  },
+  {
+    "budget": 6,
+    "strategy": "score_nonoverlap",
+    "trials": 1,
+    "events_found": 4.0,
+    "rare_good_reviewed": 1.0,
+    "duplicate_windows": 0.0,
+    "windows": 6.0
+  },
+  {
+    "budget": 6,
+    "strategy": "random",
+    "trials": 100,
+    "events_found": 0.82,
+    "rare_good_reviewed": 0.15,
+    "duplicate_windows": 0.51,
+    "windows": 6.0
+  },
+  {
+    "budget": 6,
+    "strategy": "diverse",
+    "trials": 100,
+    "events_found": 4.0,
+    "rare_good_reviewed": 1.0,
+    "duplicate_windows": 0.0,
+    "windows": 6.0
+  }
+]

@@ -1,0 +1,30 @@
+{
+  "frames": 25650,
+  "episodes": 206,
+  "fps": 10.0,
+  "scheduled_timestamps_matching_float32": 25650,
+  "max_interval_error_us": 1.5258789062555511,
+  "before": 278,
+  "after": 148,
+  "removed": 130,
+  "review": {
+    "score": {
+      "windows": 12,
+      "distinct_episodes": 12,
+      "controls": 0,
+      "overlaps": 0
+    },
+    "score_nonoverlap": {
+      "windows": 12,
+      "distinct_episodes": 12,
+      "controls": 0,
+      "overlaps": 0
+    },
+    "diverse": {
+      "windows": 12,
+      "distinct_episodes": 12,
+      "controls": 1,
+      "overlaps": 0
+    }
+  }
+}
