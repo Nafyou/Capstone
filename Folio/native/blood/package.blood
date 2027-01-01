@@ -1,0 +1,6 @@
+Package {
+    name: "folio_oracle"
+    version: "0.1.0"
+    entry: "folio_oracle.main",
+    ffi: Ffi { symbols: ["line24_cents", "rate_percent"] }
+}

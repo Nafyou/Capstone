@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folio · @role</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f2ec;color:#183938;font:16px system-ui}
+main{max-width:540px;padding:6vh 24px;margin:auto}h1{font:42px Georgia;margin:0 0 6px}
+small{display:block;color:#86512b;margin-bottom:40px}section{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+label{position:relative;display:grid;place-items:center;background:white;border-radius:14px;padding:12px;
+height:21vh;font:normal 18px Georgia;color:#143332;cursor:pointer}label:focus-within{outline:2px solid teal}
+input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+img{width:100%;height:13vh;object-fit:contain}b{font:normal 38px system-ui;color:#107665}
+a,button{display:block;width:100%;text-align:center;background:#065c51;color:white;text-decoration:none;
+padding:16px;border:none;border-radius:40px;font:16px system-ui;cursor:pointer;margin:14px 0}
+button{background:none;color:#065c51}output{color:#86211a}
+</style></head><body data-rev="@rev"><main><h1>Folio</h1><small>Demo only. No real tax records.</small>@content
+<output role="status"></output><p><a href="/">Refresh ↻</a></p></main>@script</body></html>

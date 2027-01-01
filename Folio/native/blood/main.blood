@@ -1,0 +1,47 @@
+namespace folio_oracle
+
+// Each amount is integer cents. -1 means absent. Invalid dominates absent.
+// A rate of 0 is never emitted: a zero dollar result can still have a rate.
+priv fn bad(n: i64) -> bool {
+    n < 0 - 1 || n > 99999999999
+}
+
+@export("rate_percent")
+pub fn rate_percent(a: i64, b: i64, c: i64, now: i64) -> i64 {
+    if bad(a) || bad(b) || bad(c) || bad(now) { return 0 - 2 }
+    if a < 0 || b < 0 || c < 0 || now < 0 { return 0 - 1 }
+    if a == 0 || b == 0 || c == 0 { return 6 }
+    14
+}
+
+// Subtract prior-year sixths using the quotient and remainder separately.
+// Exact units below: a cent is 300 ticks. The largest product is < 4.2e12.
+@export("line24_cents")
+pub fn line24_cents(a: i64, b: i64, c: i64, now: i64) -> i64 {
+    let rate = rate_percent(a, b, c, now)
+    if rate < 0 { return rate }
+    let baseline = if rate == 14 { a + b + c } else { 0 }
+    let whole = now - baseline / 6
+    if whole <= 0 { return 0 }
+    let ticks = whole * (rate * 3) - (baseline % 6) * 7
+    let cents = ticks / 300
+    if ticks % 300 >= 150 { return cents + 1 }
+    cents
+}
+
+pub fn main() -> u8 { 0 }
+
+test "missing year is not zero" {
+    assert line24_cents(12000000, 0 - 1, 24000000, 24000000) == 0 - 1
+    assert line24_cents(12000000, 0, 24000000, 24000000) == 1440000
+    assert line24_cents(12000000, 18000000, 24000000, 24000000) == 2100000
+}
+test "round once, half up" {
+    assert line24_cents(1, 1, 1, 4) == 0
+    assert line24_cents(0, 1, 1, 25) == 2
+    assert line24_cents(2, 2, 2, 26) == 4
+}
+test "range check precedes calculation" {
+    assert line24_cents(0 - 1, 100000000000, 0, 10) == 0 - 2
+    assert line24_cents(1, 1, 1, 99999999999) == 14000000000
+}

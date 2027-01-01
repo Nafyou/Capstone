@@ -1,0 +1,16 @@
+{
+  "distinctCases": 33087,
+  "counts": {
+    "invalid": 10736,
+    "missing": 3440,
+    "zeroBranch": 5402,
+    "positiveBranch": 13509
+  },
+  "threeWayDisagreements": 0,
+  "brokenControlsCaught": {
+    "missingAsZero": 3440,
+    "priorZeroIgnored": 3912,
+    "earlyRound": 258,
+    "truncateCents": 5891
+  }
+}

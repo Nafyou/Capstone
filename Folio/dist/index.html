@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; base-uri 'none'; form-action 'none'; connect-src 'self'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<title>Folio · 6765</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="folio.css">
+<script defer src="tax.js"></script><script defer src="check.js"></script><script defer src="ocr.js"></script><script defer src="folio.js"></script>
+</head>
+<body>
+<header>
+<div class="brand"><svg width="31" height="33" viewBox="0 0 31 33" fill="currentColor" aria-hidden="true"><path d="M0 7L23 0v22L0 29z" opacity=".3"/><path d="M4 8L27 4v22L4 30z" opacity=".55"/><path d="M8 10h23v22H8z"/><path d="M13 15h13v2H13zm0 5h9v2h-9z" fill="white"/></svg>Folio<span>Demo</span></div>
+<nav id="tools"></nav>
+</header>
+<main>
+<section id="result" aria-live="polite"></section>
+<section id="years" aria-label="Qualified research expenses"></section>
+<section id="stage" aria-label="Source"></section>
+<section id="actions" aria-label="Review"></section>
+</main>
+<dialog id="sheet" aria-labelledby="heading"></dialog>
+<template id="scope"><p><strong>One line, not a return.</strong> This practice case covers line 24 of U.S. Form 6765 for 2025. The amount is neither a refund nor a final credit.</p>
+<p>Assume one independent business, four full calendar years, a valid alternative simplified credit election and qualified research expenses already established by a specialist. No acquisitions or disposals. Folio does not decide eligibility, apply later adjustments or file anything.</p>
+<p><strong>Missing ≠ $0.</strong> With expenses in all three prior years, subtract one sixth of their total from this year’s expenses. Take 14% of any positive difference. One confirmed zero in a prior year is enough to preview 6% of this year’s amount. A missing page does not prove zero. Finish checking all four years before signing off.</p>
+<p><strong>Practice only.</strong> Texting is simulated here. Use sample photos only. Check any suggested amount against the photo, or enter it yourself. Photos stay on this device. Never text tax records.</p>
+<p><a href="https://www.irs.gov/pub/irs-pdf/f6765.pdf" target="_blank" rel="noopener noreferrer">IRS Form 6765 · Section B</a> · <a href="https://www.irs.gov/instructions/i6765" target="_blank" rel="noopener noreferrer">IRS instructions</a></p>
+</template>
+<input id="upload" hidden type="file" accept="image/jpeg,image/png,image/webp">
+<div id="toast" role="status" hidden></div>
+</body>
+</html>
